@@ -156,6 +156,54 @@ mark{background:var(--highlight);color:var(--ink);border-radius:2px;padding:0 1p
 .mm-code pre{max-height:calc(100vh - 260px)}
 #toast{position:fixed;right:var(--space-6);bottom:var(--space-6);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none;z-index:50}
 #toast.show{opacity:1;transform:none}
+
+/* ---------- Guide / Indicators & Cross-links ---------- */
+.toc-bar{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-6) 0;padding:var(--space-3);background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-md)}
+.toc-link{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:var(--radius-pill);border:1px solid var(--border);background:var(--bg-subtle);color:var(--ink-secondary);font:500 13px/18px var(--font-sans);text-decoration:none;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+.toc-link:hover{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-strong)}
+.guide-block{margin-top:var(--space-8);padding-top:var(--space-6);border-top:1px solid var(--border)}
+.guide-block:first-of-type{margin-top:var(--space-4);padding-top:0;border-top:0}
+.guide-kicker{margin:0 0 var(--space-1);font:600 11px/16px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+.guide-title{margin:0 0 var(--space-2);font:600 20px/28px var(--font-sans);color:var(--ink)}
+.guide-sub{margin:var(--space-5) 0 var(--space-2);font:600 15px/22px var(--font-sans);color:var(--ink)}
+.guide-text{margin:0 0 var(--space-3);font:400 14px/22px var(--font-sans);color:var(--ink-secondary);max-width:82ch}
+.guide-text strong{color:var(--ink);font-weight:600}
+.guide-list{margin:var(--space-2) 0 var(--space-4);padding-left:20px;font:400 14px/22px var(--font-sans);color:var(--ink-secondary);max-width:82ch}
+.guide-list li{margin-bottom:6px}
+.guide-list strong{color:var(--ink);font-weight:600}
+.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4);margin:var(--space-4) 0}
+.guide-card{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:var(--space-4) var(--space-5);box-shadow:var(--shadow-sm)}
+.guide-card h5{margin:0 0 var(--space-2);font:600 14px/20px var(--font-sans);color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.guide-card p{margin:0;font:400 13.5px/21px var(--font-sans);color:var(--ink-secondary)}
+.guide-card p+p{margin-top:var(--space-2)}
+.mm-pill{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:var(--radius-pill);font:500 11px/1 var(--font-mono);letter-spacing:.02em;white-space:nowrap}
+.mm-pill--comp{background:var(--brand-soft);color:var(--brand-strong)}
+.mm-pill--cid{background:var(--type-string-bg);color:var(--type-string-ink)}
+.mm-pill--crit{background:#fef2f2;color:#b91c1c}
+.mm-pill--high{background:#fff7ed;color:#c2410c}
+.mm-pill--mod{background:#fffbeb;color:#92400e}
+.mm-pill--low{background:#ecfdf5;color:#047857}
+:root[data-theme="dark"] .mm-pill--crit{background:#3b1114;color:#fca5a5}
+:root[data-theme="dark"] .mm-pill--high{background:#3a1d0b;color:#fdba74}
+:root[data-theme="dark"] .mm-pill--mod{background:#332408;color:#fcd34d}
+:root[data-theme="dark"] .mm-pill--low{background:#0b2a22;color:#6ee7b7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mm-pill--crit{background:#3b1114;color:#fca5a5}:root:not([data-theme="light"]) .mm-pill--high{background:#3a1d0b;color:#fdba74}:root:not([data-theme="light"]) .mm-pill--mod{background:#332408;color:#fcd34d}:root:not([data-theme="light"]) .mm-pill--low{background:#0b2a22;color:#6ee7b7}}
+.field-jump{display:inline-flex;align-items:center;gap:4px;padding:1px 6px;border-radius:4px;border:1px solid var(--border);background:var(--bg-subtle);color:var(--brand-strong);font:500 12px/18px var(--font-mono);cursor:pointer;text-decoration:none;transition:background-color .15s,border-color .15s}
+.field-jump:hover{background:var(--brand-soft);border-color:var(--brand)}
+.dict-ref{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:2px 8px;border-radius:var(--radius-pill);border:1px solid var(--border);background:var(--brand-soft);color:var(--brand-strong);font:500 11.5px/18px var(--font-sans);cursor:pointer;text-decoration:none}
+.dict-ref:hover{border-color:var(--brand);background:var(--bg-subtle)}
+.sql-tabs{display:flex;gap:var(--space-2);flex-wrap:wrap;margin-bottom:var(--space-4)}
+.sql-pane{display:none}
+.sql-pane.active{display:block}
+.dict-banner{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);flex-wrap:wrap;padding:var(--space-3) var(--space-4);margin-bottom:var(--space-4);background:var(--brand-soft);border:1px solid var(--border);border-radius:var(--radius-md);font:400 13px/20px var(--font-sans);color:var(--ink-secondary)}
+.dict-banner strong{color:var(--brand-strong)}
+.dict-banner-links{display:flex;flex-wrap:wrap;gap:6px}
+.mm-table .mm-detail{max-width:480px;white-space:pre-line}
+.guide-table-wrap{margin:var(--space-4) 0}
+.guide-table-wrap .mm-table td{font:400 13px/20px var(--font-sans);color:var(--ink-secondary)}
+.guide-table-wrap .mm-table td strong{color:var(--ink)}
+.guide-table-wrap .mm-table code{font:500 11.5px/18px var(--font-mono);background:var(--bg-subtle);color:var(--ink);padding:1px 5px;border-radius:4px;word-break:break-word}
+.quick-links{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-3)}
 @media (max-width:860px){
   body{flex-direction:column;overflow:auto;height:auto}
   .mm-sidebar{width:100%;height:auto}
@@ -168,7 +216,7 @@ mark{background:var(--highlight);color:var(--ink);border-radius:2px;padding:0 1p
   .mm-header{padding:0 var(--space-4)}
   .mm-header .mm-meta{display:none}
   .mm-content{padding:var(--space-6) var(--space-4);overflow:visible}
-  .facts{grid-template-columns:1fr}
+  .facts,.guide-grid{grid-template-columns:1fr}
   #dicionario.active{height:auto}
   .mm-search{max-width:none}
   .mm-table thead{display:none}
@@ -191,6 +239,7 @@ mark{background:var(--highlight);color:var(--ink);border-radius:2px;padding:0 1p
   <nav class="mm-nav" aria-label="Seções">
     <div class="mm-nav-label">Documentação</div>
     <button class="mm-nav-item" data-section="visao-geral" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>Visão Geral</button>
+    <button class="mm-nav-item" data-section="indicadores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17v-6m4 6V7m4 10v-4M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>Indicadores do Painel</button>
     <button class="mm-nav-item" data-section="consulta-sql"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>Consulta SQL</button>
     <button class="mm-nav-item" data-section="dicionario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>Dicionário de Dados</button>
   </nav>
@@ -215,15 +264,297 @@ mark{background:var(--highlight);color:var(--ink);border-radius:2px;padding:0 1p
       <p class="lead">Esta é a documentação técnica do <strong>Monitor de Diabetes Carioca</strong>, um projeto desenvolvido pelo <strong>SAP (Subsecretaria de Atenção Primária)</strong> da Secretaria Municipal de Saúde do Rio de Janeiro. O monitor tem como propósito central reunir, organizar e apresentar os principais dados relacionados ao diabetes no âmbito da Atenção Primária à Saúde do município.</p>
 
       <dl class="facts">
-        <div class="fact"><dt>Tabela final</dt><dd class="mm-mono">MM_2026_novos_cadastros_stopp_start</dd></div>
-        <div class="fact"><dt>Granularidade</dt><dd>1 linha por paciente (CPF)</dd></div>
-        <div class="fact"><dt>Status</dt><dd>Em desenvolvimento</dd></div>
+        <div class="fact"><dt>Tabelas do painel</dt><dd class="mm-mono">diabetes_final · diabetes_treemap_agravos_eq</dd></div>
+        <div class="fact"><dt>Tabela base (upstream)</dt><dd class="mm-mono">projeto_cronicos_v2</dd></div>
+        <div class="fact"><dt>Granularidade</dt><dd>1 linha por paciente (hash SHA-256 / CPF)</dd></div>
       </dl>
 
       <div class="stack">
         <div class="mm-callout mm-callout--brand"><div class="mm-callout__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg></div><div><h4>Objetivo do Projeto</h4><p>O objetivo do Monitor de Diabetes Carioca é criar um <strong>dashboard interativo</strong> que reúna os principais dados sobre diabetes no Rio de Janeiro, fornecendo aos gestores e equipes de saúde uma visão consolidada do cenário epidemiológico, das metas clínicas, do controle glicêmico e das lacunas de cuidado identificadas na população cadastrada na Atenção Primária. A ferramenta permitirá tomadas de decisão mais rápidas e embasadas, apoiando a gestão da saúde populacional com foco no cuidado ao paciente diabético.</p></div></div>
-        <div class="mm-callout mm-callout--note"><div class="mm-callout__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg></div><div><h4>Construção da Tabela de Dados</h4><p>A tabela que alimenta este monitor — <code>MM_2026_novos_cadastros_stopp_start</code> — é construída a partir de outra tabela base do projeto de Multimorbidade (<code>MM_2026_novos_cadastros</code>), integrando também regras clínicas do protocolo <strong>STOPP/START</strong> e dados de exames laboratoriais da rede municipal.</p><p>A ideia é criar uma <strong>rotina automatizada de atualização</strong> desses dados, garantindo que o dashboard reflita sempre o estado mais recente da população cadastrada. Essa rotina está prevista para ser executada periodicamente, consolidando em uma única linha por paciente todo o histórico de diagnósticos, metas clínicas, controle laboratorial e alertas de cuidado gerados pelo motor de regras.</p></div></div>
-        <div class="mm-callout mm-callout--warn"><div class="mm-callout__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg></div><div><h4>Status do Projeto</h4><p>Este projeto está atualmente <strong>em desenvolvimento pelo SAP</strong>. A documentação aqui presente reflete o estado atual da modelagem de dados e das regras clínicas implementadas, podendo ser atualizada conforme o projeto evolui.</p></div></div>
+        <div class="mm-callout mm-callout--note"><div class="mm-callout__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg></div><div><h4>Construção das Tabelas de Dados</h4><p>A tabela nominal que alimenta o monitor — <code>rj-sms-sandbox.sub_pav_pet_saude.diabetes_final</code> — é construída a partir da tabela base do projeto de crônicos (<code>rj-sms-sandbox.sub_pav_us.projeto_cronicos_v2</code>, evolução da modelagem <code>MM_2026_novos_cadastros</code> com regras clínicas do protocolo <strong>STOPP/START</strong>, exames laboratoriais e episódios assistenciais da rede municipal), acrescida do número de prontuário (<code>npront</code>) e das flags de auditoria, lacunas e priorização.</p><p>A partir da <code>diabetes_final</code>, gera-se também a tabela auxiliar agregada <code>rj-sms-sandbox.sub_pav_pet_saude.diabetes_treemap_agravos_eq</code>, que consolida por Área Programática, Unidade e Equipe os números e percentuais do painel de <strong>Perfil de Risco e Condições Associadas</strong>.</p></div></div>
+        <div class="mm-callout mm-callout--brand"><div class="mm-callout__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div><div><h4>Consulta Rápida — Regras e Critérios dos Indicadores</h4><p>Acesse diretamente a explicação metodológica de cada bloco do dashboard, incluindo fontes de dados, CIDs utilizados, critérios de classificação e observações técnicas:</p><div class="quick-links"><button class="toc-link" data-goto="indicadores" data-anchor="ind-condicoes">Condições associadas e agravos</button><button class="toc-link" data-goto="indicadores" data-anchor="ind-habitos-has">Tabagismo, álcool, HAS e visão</button><button class="toc-link" data-goto="indicadores" data-anchor="ind-dm-provaveis">DM com CID vs. prováveis</button><button class="toc-link" data-goto="indicadores" data-anchor="ind-consultas">Indicador "com consulta"</button><button class="toc-link" data-goto="indicadores" data-anchor="ind-alertas">Níveis de alerta (Crítico–Baixo)</button><button class="toc-link" data-goto="indicadores" data-anchor="ind-perfil-cuidado">Perfil do cuidado (Indefinido)</button></div></div></div>
+        <div class="mm-callout mm-callout--warn"><div class="mm-callout__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg></div><div><h4>Status do Projeto e Atualização da Fonte Primária</h4><p>Este projeto está em <strong>evolução contínua pelo SAP</strong>. A tabela <code>diabetes_final</code> depende diretamente da atualização periódica da tabela upstream <code>rj-sms-sandbox.sub_pav_us.projeto_cronicos_v2</code> (que substituiu a <code>MM_2026_novos_cadastros</code>). A documentação reflete o estado atual da modelagem de dados e das regras clínicas implementadas.</p></div></div>
+      </div>
+    </section>
+
+    <!-- ===== INDICADORES DO PAINEL ===== -->
+    <section id="indicadores" class="section">
+      <p class="eyebrow">Regras de Negócio &amp; Metodologia</p>
+      <h3 class="display">Indicadores do Painel</h3>
+      <p class="lead">Detalhamento das fontes de dados, critérios de inclusão, definições clínicas e regras de classificação utilizadas nas telas <strong>Visão Geral</strong>, <strong>Perfil Populacional</strong> e <strong>Listagem Nominal</strong> do Monitor de Diabetes Carioca.</p>
+
+      <nav class="toc-bar" aria-label="Navegação rápida dos indicadores">
+        <button class="toc-link" data-anchor="ind-condicoes">1.1 Condições associadas</button>
+        <button class="toc-link" data-anchor="ind-habitos-has">Tabagismo, álcool, HAS e visão</button>
+        <button class="toc-link" data-anchor="ind-dm-provaveis">1.2 DM: CID e prováveis</button>
+        <button class="toc-link" data-anchor="ind-consultas">Indicador de consultas</button>
+        <button class="toc-link" data-anchor="ind-alertas">Níveis de alerta</button>
+        <button class="toc-link" data-anchor="ind-perfil-cuidado">1.3 Perfil do cuidado</button>
+      </nav>
+
+      <!-- 1.1 VISÃO GERAL -->
+      <div class="guide-block" id="ind-condicoes">
+        <p class="guide-kicker">1.1 · Visão Geral do Dashboard</p>
+        <h4 class="guide-title">Perfil de Risco e Condições Associadas</h4>
+        <p class="guide-text">O painel de <strong>Perfil de Risco e Condições Associadas</strong> é alimentado pela tabela auxiliar <code>rj-sms-sandbox.sub_pav_pet_saude.diabetes_treemap_agravos_eq</code>, construída a partir da tabela <code>diabetes_final</code> considerando exclusivamente os pacientes classificados com Diabetes Mellitus (<code>DM IS NOT NULL</code> — somando casos com CID registrado e casos prováveis por critérios clínicos/laboratoriais/medicamentosos).</p>
+
+        <div class="guide-grid">
+          <div class="guide-card">
+            <h5>Origem dos números e percentuais</h5>
+            <p><strong>Numerador (<code>n_pessoas</code>):</strong> quantidade de pessoas com <code>DM IS NOT NULL</code> que atendem ao critério específico daquela condição/agravo no recorte selecionado (Área Programática, Unidade e Equipe).</p>
+            <p><strong>Denominador (<code>total_pessoas_dm</code>):</strong> total de pessoas com <code>DM IS NOT NULL</code> no mesmo recorte territorial/equipe.</p>
+            <p><strong>Percentual:</strong> <code>(n_pessoas / total_pessoas_dm) × 100</code>. Como um mesmo usuário pode apresentar múltiplas condições simultaneamente, os percentuais não são mutuamente exclusivos (não somam 100%).</p>
+          </div>
+          <div class="guide-card">
+            <h5>CID em prontuário vs. Ficha A</h5>
+            <p><strong>Nenhuma das 13 condições associadas é extraída da Ficha A.</strong> A Ficha A (<code>brutos_prontuario_vitacare.ficha_a</code>) é utilizada apenas para dados demográficos e vínculo cadastral (nome, sexo, nascimento, raça/cor, unidade, equipe, AP, situação ativa e óbito).</p>
+            <p>As morbidades por CID são extraídas do histórico de <strong>episódios assistenciais</strong> (<code>saude_historico_clinico.episodio_assistencial</code>, array <code>condicoes</code>), capturando a primeira data de registro (<code>MIN(entrada_data)</code>) compatível com a lista de CIDs — ou seja, considera <strong>qualquer registro histórico do CID no prontuário</strong>, não restrito exclusivamente à marcação de CID ativo no momento atual.</p>
+          </div>
+        </div>
+
+        <h5 class="guide-sub">Tabela completa de critérios por condição associada</h5>
+        <p class="guide-text">Clique no nome de qualquer campo para consultá-lo diretamente no <strong>Dicionário de Dados</strong>.</p>
+        <div class="mm-table-card guide-table-wrap">
+          <div class="mm-table-scroll">
+            <table class="mm-table">
+              <thead>
+                <tr>
+                  <th scope="col">Condição / Categoria</th>
+                  <th scope="col">Campo na tabela</th>
+                  <th scope="col">Tipo de critério</th>
+                  <th scope="col">Fonte e definição exata</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>HAS</strong><br><span class="mm-meta">Metabólico</span></td>
+                  <td><button class="field-jump" data-dict="HAS">HAS</button></td>
+                  <td><span class="mm-pill mm-pill--comp">Composto</span></td>
+                  <td><strong>CID + PA + Medicamentos</strong> (não apenas CID): CID <code>^(I1[0-6]|O1[01])</code> em <code>episodio_assistencial</code>, <strong>OU</strong> PA crítica (PAS ≥ 180 ou PAD ≥ 110 mmHg), <strong>OU</strong> 2+ aferições com PAS 140–179 ou PAD 90–109 mmHg, <strong>OU</strong> prescrição de anti-hipertensivos.</td>
+                </tr>
+                <tr>
+                  <td><strong>Dislipidemia</strong><br><span class="mm-meta">Metabólico</span></td>
+                  <td><button class="field-jump" data-dict="dislipidemia">dislipidemia</button></td>
+                  <td><span class="mm-pill mm-pill--comp">Composto</span></td>
+                  <td><strong>CID + Exames laboratoriais:</strong> CID <code>^E78</code> em <code>episodio_assistencial</code>, <strong>OU</strong> critério laboratorial (<code>exame</code> + <code>cientificalab</code>): Colesterol Total ≥ 200 mg/dL, LDL ≥ 130 mg/dL, HDL &lt; 40 mg/dL ou Triglicerídeos ≥ 150 mg/dL.</td>
+                </tr>
+                <tr>
+                  <td><strong>Obesidade</strong><br><span class="mm-meta">Metabólico</span></td>
+                  <td><button class="field-jump" data-dict="obesidade">obesidade</button></td>
+                  <td><span class="mm-pill mm-pill--cid">Somente CID</span></td>
+                  <td><strong>Exclusivamente CID</strong> <code>^E66</code> em <code>episodio_assistencial.condicoes</code>. <em>Atenção:</em> no agregado de condições associadas utiliza-se apenas a coluna <code>obesidade</code> (CID), <strong>sem</strong> incluir IMC ≥ 30 (que existe separadamente em <code>obesidade_por_IMC</code> e <code>obesidade_consolidada</code>).</td>
+                </tr>
+                <tr>
+                  <td><strong>IRC</strong><br><span class="mm-meta">Renal</span></td>
+                  <td><button class="field-jump" data-dict="IRC">IRC</button></td>
+                  <td><span class="mm-pill mm-pill--cid">Somente CID</span></td>
+                  <td><strong>CID</strong> em <code>episodio_assistencial.condicoes</code>: <code>^(I120|I131|N03[2-7]|N05[2-7]|N1[89]|N250|Z49[0-2]|Z940|Z992)</code> (doença renal hipertensiva, síndromes nefríticas crônicas, doença renal crônica/não especificada, diálise e transplante renal).</td>
+                </tr>
+                <tr>
+                  <td><strong>Cardiopatia isquêmica</strong><br><span class="mm-meta">Cardiovascular</span></td>
+                  <td><button class="field-jump" data-dict="CI">CI</button></td>
+                  <td><span class="mm-pill mm-pill--cid">Somente CID</span></td>
+                  <td><strong>CID</strong> em <code>episodio_assistencial.condicoes</code>: <code>^(I2[0-5]|Z95[15])</code> (angina, IAM, doença isquêmica crônica do coração, revascularização/angioplastia coronária).</td>
+                </tr>
+                <tr>
+                  <td><strong>Insuficiência cardíaca</strong><br><span class="mm-meta">Cardiovascular</span></td>
+                  <td><button class="field-jump" data-dict="ICC">ICC</button></td>
+                  <td><span class="mm-pill mm-pill--cid">Somente CID</span></td>
+                  <td><strong>CID</strong> em <code>episodio_assistencial.condicoes</code>: <code>^(I110|I13[02]|I42[0-9]|I43|I50|I517|P290)</code> (cardiopatia hipertensiva com IC, cardiomiopatias, insuficiência cardíaca, cardiomegalia).</td>
+                </tr>
+                <tr>
+                  <td><strong>AVC</strong><br><span class="mm-meta">Cardiovascular</span></td>
+                  <td><button class="field-jump" data-dict="stroke">stroke</button></td>
+                  <td><span class="mm-pill mm-pill--cid">Somente CID</span></td>
+                  <td><strong>CID</strong> em <code>episodio_assistencial.condicoes</code>: <code>^(I6|G4[56]|H340)</code> (doenças cerebrovasculares I60–I69, AIT G45–G46 e oclusão arterial retiniana transitória H34.0).</td>
+                </tr>
+                <tr>
+                  <td><strong>Doença vascular periférica</strong><br><span class="mm-meta">Cardiovascular</span></td>
+                  <td><button class="field-jump" data-dict="vascular_periferica">vascular_periferica</button></td>
+                  <td><span class="mm-pill mm-pill--cid">Somente CID</span></td>
+                  <td><strong>CID</strong> em <code>episodio_assistencial.condicoes</code>: <code>^(I7[01]|I73[189]|I77[12]|I79[02]|K55[189]|Z95[89])</code> (aterosclerose, aneurisma/dissecção aórtica, DAOP, transtornos vasculares intestinais e enxertos vasculares).</td>
+                </tr>
+                <tr>
+                  <td><strong>Arritmia</strong><br><span class="mm-meta">Cardiovascular</span></td>
+                  <td><button class="field-jump" data-dict="arritmia">arritmia</button></td>
+                  <td><span class="mm-pill mm-pill--cid">Somente CID</span></td>
+                  <td><strong>CID</strong> em <code>episodio_assistencial.condicoes</code>: <code>^(I44[1-3]|I45[69]|I4[7-9]|R00[018]|T821|Z45[05]|Z950)</code> (bloqueios AV, taquicardias, fibrilação/flutter atrial, arritmias e marcapasso).</td>
+                </tr>
+                <tr>
+                  <td><strong>Doença valvar</strong><br><span class="mm-meta">Cardiovascular</span></td>
+                  <td><button class="field-jump" data-dict="valvular">valvular</button></td>
+                  <td><span class="mm-pill mm-pill--cid">Somente CID</span></td>
+                  <td><strong>CID</strong> em <code>episodio_assistencial.condicoes</code>: <code>^(A520|I0[5-9]|I34|I3[5-9]|Q23[0-3]|Z95[2-4])</code> (doenças valvares reumáticas e não-reumáticas, malformações e próteses valvares).</td>
+                </tr>
+                <tr>
+                  <td><strong>Acometimento visual</strong><br><span class="mm-meta">Complicações</span></td>
+                  <td><button class="field-jump" data-dict="olhos">olhos</button></td>
+                  <td><span class="mm-pill mm-pill--cid">Somente CID</span></td>
+                  <td><strong>CID</strong> em <code>episodio_assistencial.condicoes</code>: <code>^(H18|H201|H2[56]|H33|H360|H4[026]|H46|H540)</code> — engloba transtornos da córnea (<code>H18</code>), iridociclite crônica (<code>H20.1</code>), catarata (<code>H25–H26</code>), descolamento/defeitos de retina (<code>H33</code>), <strong>retinopatia diabética (<code>H36.0</code>)</strong>, glaucoma (<code>H40/H42</code>), neurite óptica (<code>H46</code>) e cegueira bilateral (<code>H54.0</code>). Não vem da Ficha A nem de laudo isolado de fundo de olho.</td>
+                </tr>
+                <tr>
+                  <td><strong>Tabagismo</strong><br><span class="mm-meta">Hábitos de vida</span></td>
+                  <td><button class="field-jump" data-dict="tem_tabagismo">tem_tabagismo</button></td>
+                  <td><span class="mm-pill mm-pill--cid">Somente CID</span></td>
+                  <td><strong>CID</strong> em <code>episodio_assistencial.condicoes</code> (<strong>NÃO</strong> vem da Ficha A): <code>^(F17|Z716)</code> — transtornos devidos ao uso de fumo (<code>F17</code>) e aconselhamento para abuso de fumo (<code>Z71.6</code>).</td>
+                </tr>
+                <tr>
+                  <td><strong>Uso de álcool</strong><br><span class="mm-meta">Hábitos de vida</span></td>
+                  <td><button class="field-jump" data-dict="tem_alcool">tem_alcool</button></td>
+                  <td><span class="mm-pill mm-pill--cid">Somente CID</span></td>
+                  <td><strong>CID</strong> em <code>episodio_assistencial.condicoes</code> (<strong>NÃO</strong> vem da Ficha A): <code>^(F10|E52|G621|I426|K292|K70|T51|Z502|Z714|Z721)</code> — transtornos por uso de álcool (<code>F10</code>), polineuropatia/cardiomiopatia/gastrite/hepatopatia alcoólica (<code>G62.1</code>, <code>I42.6</code>, <code>K29.2</code>, <code>K70</code>), pelagra (<code>E52</code>), efeito tóxico (<code>T51</code>), reabilitação/aconselhamento e hábito (<code>Z50.2</code>, <code>Z71.4</code>, <code>Z72.1</code>).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mm-table-foot"><span>13 condições consolidadas em diabetes_treemap_agravos_eq</span><span>Base: DM IS NOT NULL</span></div>
+        </div>
+
+        <div class="stack" id="ind-habitos-has">
+          <div class="mm-callout mm-callout--note">
+            <div class="mm-callout__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+            <div>
+              <h4>Esclarecimentos específicos: Tabagismo, Uso de Álcool, HAS e Acometimento Visual</h4>
+              <p><strong>Tabagismo e Uso de álcool:</strong> ao contrário da hipótese inicial de extração pela Ficha A, ambos são derivados exclusivamente de <strong>CIDs registrados em episódios assistenciais</strong> (<code>morbidades_por_cid</code> → <code>tabaco IS NOT NULL</code> e <code>alcool IS NOT NULL</code>). Por dependerem de codificação clínica formal em consulta, tendem a captar casos mais graves ou em acompanhamento específico, podendo apresentar subnotificação frente aos dados autodeclarados da Ficha A.</p>
+              <p><strong>HAS (Hipertensão Arterial):</strong> no painel de condições associadas, a contagem utiliza a coluna consolidada <code>HAS</code>, que combina <strong>CID (<code>I10–I16</code>, <code>O10–O11</code>) + aferições de PA (crítica ou repetidas) + prescrição de anti-hipertensivos</strong> — portanto não reflete apenas pessoas com CID ativo. Caso se deseje visualizar somente casos com CID codificado, a tabela nominal disponibiliza a coluna específica <code>has_por_cid</code> (e <code>HAS_sem_CID</code> para casos apenas clínicos/medicamentosos).</p>
+              <p><strong>Acometimento visual:</strong> origina-se do campo <code>olhos</code> na CTE <code>morbidades_por_cid</code> (CIDs oftalmológicos registrados em <code>episodio_assistencial.condicoes</code>). Inclui tanto retinopatia diabética (<code>H36.0</code>) quanto outros agravos oculares crônicos (catarata, glaucoma, descolamento de retina, neurite óptica e cegueira bilateral).</p>
+            </div>
+          </div>
+
+          <div class="mm-callout mm-callout--warn">
+            <div class="mm-callout__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg></div>
+            <div>
+              <h4>Avaliação metodológica: apresentação conjunta de critérios diferentes</h4>
+              <p>A tabela <code>diabetes_treemap_agravos_eq</code> reúne em uma mesma listagem condições captadas por <strong>critério composto</strong> (<code>HAS</code> e <code>Dislipidemia</code>, que incorporam exames, aferições de PA e prescrições) junto a condições captadas <strong>exclusivamente por CID</strong> (<code>Obesidade</code> — sem IMC no treemap —, <code>IRC</code>, doenças cardiovasculares, <code>Acometimento visual</code>, <code>Tabagismo</code> e <code>Uso de álcool</code>).</p>
+              <p><strong>Implicação para leitura e recomendação:</strong> condições com critério composto apresentam maior sensibilidade de detecção do que condições dependentes apenas de codificação de CID. Recomenda-se <strong>evitar comparações diretas de prevalência</strong> sem observar o tipo de critério e, na interface do dashboard, <strong>sinalizar visualmente a fonte/critério</strong> (ou separar hábitos de vida e condições somente-CID das condições compostas), mantendo um botão ou link direto para esta tabela de definições.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.2 PERFIL POPULACIONAL -->
+      <div class="guide-block" id="ind-dm-provaveis">
+        <p class="guide-kicker">1.2 · Perfil Populacional</p>
+        <h4 class="guide-title">Total de Usuários com DM (CID registrado e casos prováveis)</h4>
+        <p class="guide-text">O painel permite visualizar o total consolidado de pessoas com Diabetes Mellitus (<code>DM IS NOT NULL</code>) e também separar os <strong>casos com CID registrado</strong> dos <strong>casos prováveis (sem CID)</strong>, apoiando a qualificação do cadastro diagnóstico pelas equipes.</p>
+
+        <div class="guide-grid">
+          <div class="guide-card">
+            <h5>DM com CID registrado <button class="field-jump" data-dict="dm_por_cid">dm_por_cid</button></h5>
+            <p>Pacientes com registro histórico em <code>episodio_assistencial.condicoes</code> de qualquer CID compatível com diabetes ou suas complicações específicas: <code>^(E1[0-4]|O24|H360|H280|G632|G590|G990|N083|M142)</code>.</p>
+            <p>Inclui DM tipo 1 (<code>E10</code>), DM tipo 2 (<code>E11</code>), DM associado a desnutrição/outros/NE (<code>E12–E14</code>), DM na gestação (<code>O24</code>) e complicações oftalmológicas, neurológicas, renais e osteoarticulares diabéticas.</p>
+          </div>
+          <div class="guide-card">
+            <h5>Casos prováveis — DM sem CID <button class="field-jump" data-dict="DM_sem_CID">DM_sem_CID</button></h5>
+            <p>Pacientes <strong>sem CID de DM registrado</strong> (<code>dm_por_cid IS NULL</code>), mas que apresentam <strong>evidência clínica, laboratorial ou farmacológica</strong> compatível com diabetes e precisam ser avaliados pela equipe para confirmação diagnóstica e ativação do CID:</p>
+            <p><strong>1. Exame alterado (<code>dm_por_exames</code>):</strong> glicemia de jejum ≥ 126 mg/dL <strong>OU</strong> HbA1c ≥ 6,5%.</p>
+            <p><strong>2. Progressão de pré-DM (<code>dm_por_progressao_pre_dm</code>):</strong> 2ª medida laboratorial alterada na faixa de pré-diabetes (glicemia 100–125 mg/dL ou HbA1c 5,7–6,4%).</p>
+            <p><strong>3. Antidiabético forte (<code>dm_por_medicamento_forte</code>):</strong> prescrição de insulina/análogos ou hipoglicemiantes específicos (gliclazida, glibenclamida, glimepirida, glipizida, pioglitazona, gliptinas, agonistas GLP-1, etc.).</p>
+            <p><strong>Exclusão:</strong> uso <strong>isolado de metformina</strong> sem CID e sem exames alterados (<code>tem_apenas_metformina = TRUE</code>) <strong>não</strong> classifica o paciente como DM provável.</p>
+          </div>
+        </div>
+        <p class="guide-text"><strong>Nota para evitar ambiguidade:</strong> não confundir <em>DM provável (sem CID)</em> — campo <button class="field-jump" data-dict="DM_sem_CID">DM_sem_CID</button> / <button class="field-jump" data-dict="flag_dm_sem_cid">flag_dm_sem_cid</button> — com o campo <button class="field-jump" data-dict="provavel_dm1">provavel_dm1</button>, que estima especificamente o <strong>subtipo DM1</strong> (CID <code>E10</code> explícito ou uso exclusivo de insulina sem antidiabéticos orais com diagnóstico antes dos 35 anos).</p>
+      </div>
+
+      <div class="guide-block" id="ind-consultas">
+        <p class="guide-kicker">1.2 · Perfil Populacional</p>
+        <h4 class="guide-title">Indicador de Consultas ("Com consulta")</h4>
+        <p class="guide-text">Esclarecimento sobre o escopo profissional contabilizado nos indicadores de consultas do painel:</p>
+        <div class="mm-callout mm-callout--brand">
+          <div class="mm-callout__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></div>
+          <div>
+            <h4>O que significa "Com consulta"?</h4>
+            <p>Nos indicadores gerais de acesso e acompanhamento (<button class="field-jump" data-dict="consultas_365d">consultas_365d</button>, <button class="field-jump" data-dict="data_ultima_consulta">data_ultima_consulta</button>, <button class="field-jump" data-dict="dias_desde_ultima_consulta">dias_desde_ultima_consulta</button>, <button class="field-jump" data-dict="flag_dm_consulta_90d_ok">flag_dm_consulta_90d_ok</button>, <button class="field-jump" data-dict="flag_dm_consulta_180d_ok">flag_dm_consulta_180d_ok</button> e <button class="field-jump" data-dict="com_acompanhamento_dm">com_acompanhamento_dm</button>), a condição <strong>"com consulta" engloba consultas médicas, consultas de enfermagem e demais atendimentos na APS</strong> registrados em <code>episodio_assistencial</code> que possuam o campo <code>profissional_saude_responsavel.especialidade</code> preenchido (<code>IS NOT NULL</code>).</p>
+            <p><strong>Recorte exclusivo de consulta médica:</strong> quando a análise exige contabilizar <em>somente</em> consultas médicas (<code>especialidade LIKE '%Médico%'</code>), utilizam-se explicitamente os campos <button class="field-jump" data-dict="consultas_medicas_365d">consultas_medicas_365d</button> e <button class="field-jump" data-dict="consultas_medicas_historico">consultas_medicas_historico</button>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-block" id="ind-alertas">
+        <p class="guide-kicker">1.2 · Perfil Populacional</p>
+        <h4 class="guide-title">Distribuição dos Pacientes segundo Nível de Alerta</h4>
+        <p class="guide-text">O gráfico de distribuição segundo nível de alerta utiliza o campo <button class="field-jump" data-dict="nivel_alerta_geral">nivel_alerta_geral</button> (priorizando a regra de <button class="field-jump" data-dict="prioridade_dm">prioridade_dm</button> quando <code>DM IS NOT NULL</code> e aplicando <button class="field-jump" data-dict="prioridade_pre_dm">prioridade_pre_dm</button> quando <code>pre_DM IS NOT NULL AND DM IS NULL</code>). A classificação cruza duas dimensões: <strong>presença de lacuna clínica prioritária</strong> × <strong>adequação do acompanhamento no prazo</strong>.</p>
+
+        <div class="mm-table-card guide-table-wrap">
+          <div class="mm-table-scroll">
+            <table class="mm-table">
+              <thead>
+                <tr>
+                  <th scope="col">Nível de Alerta</th>
+                  <th scope="col">Combinação (DM e Pré-DM)</th>
+                  <th scope="col">Significado assistencial</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="mm-pill mm-pill--crit">Crítico</span></td>
+                  <td><strong>Com lacuna</strong> + <strong>Sem acompanhamento adequado</strong></td>
+                  <td>Maior prioridade para <strong>busca ativa imediata</strong>: existe pendência clínica relevante (ex.: descontrole glicêmico, falta de exame ou medicação protetora) e o paciente está fora da janela esperada de retorno/exame.</td>
+                </tr>
+                <tr>
+                  <td><span class="mm-pill mm-pill--high">Alto</span></td>
+                  <td><strong>Com lacuna</strong> + <strong>Com acompanhamento adequado</strong></td>
+                  <td>Paciente mantém vínculo/retorno recente dentro do prazo, porém possui alguma lacuna clínica prioritária em aberto que precisa ser resolvida na próxima conduta assistencial.</td>
+                </tr>
+                <tr>
+                  <td><span class="mm-pill mm-pill--mod">Moderado</span></td>
+                  <td><strong>Sem lacuna</strong> + <strong>Sem acompanhamento adequado</strong></td>
+                  <td>Sem lacunas clínicas críticas identificadas nos registros disponíveis, mas com atraso na periodicidade de consulta/exame (ou baixa longitudinalidade no Pré-DM), indicando risco de perda de vínculo.</td>
+                </tr>
+                <tr>
+                  <td><span class="mm-pill mm-pill--low">Baixo</span></td>
+                  <td><strong>Sem lacuna</strong> + <strong>Com acompanhamento adequado</strong></td>
+                  <td>Paciente estável, sem lacunas clínicas prioritárias em aberto e com consultas e exames dentro da periodicidade preconizada.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mm-table-foot"><span>Regra implementada em diabetes_final (query.sql)</span><span>Prioriza DM quando DM IS NOT NULL</span></div>
+        </div>
+
+        <div class="guide-grid">
+          <div class="guide-card">
+            <h5>Critérios para DM (<code>DM IS NOT NULL</code>)</h5>
+            <p><strong>Com lacuna (<button class="field-jump" data-dict="com_lacuna_dm">com_lacuna_dm</button> = 'Sim'):</strong> presença de pelo menos 1 das 7 lacunas prioritárias: (1) <code>DM_sem_CID</code>; (2) <code>lacuna_DM_descontrolado</code> (HbA1c fora da meta); (3) <code>lacuna_DM_sem_HbA1c_recente</code> (&gt; 180 dias ou ausente); (4) <code>lacuna_DM_nunca_teve_exame_pe</code>; (5) <code>lacuna_DM_sem_exame_pe_365d</code>; (6) <code>lacuna_IRC_sem_SGLT2</code>; ou (7) <code>lacuna_IRC_sem_iECA_ou_BRA</code>.</p>
+            <p><strong>Com acompanhamento (<button class="field-jump" data-dict="com_acompanhamento_dm">com_acompanhamento_dm</button> = 'Sim'):</strong><br>• <em>Descontrolado ou piorando</em> (<code>DM_piorando</code> ou <code>lacuna_DM_descontrolado</code>): última consulta ≤ <strong>90 dias</strong> E última HbA1c ≤ <strong>90 dias</strong>.<br>• <em>Estável/controlado</em>: última consulta ≤ <strong>180 dias</strong> E última HbA1c ≤ <strong>180 dias</strong>.</p>
+          </div>
+          <div class="guide-card">
+            <h5>Critérios para Pré-DM (<code>pre_DM IS NOT NULL AND DM IS NULL</code>)</h5>
+            <p><strong>Com lacuna (<button class="field-jump" data-dict="com_lacuna_pre_dm">com_lacuna_pre_dm</button> = 'Sim'):</strong> ausência de monitoramento glicêmico nos últimos 180 dias — <code>dias_desde_ultima_hba1c &gt; 180</code> <strong>E</strong> <code>dias_desde_ultima_glicemia &gt; 180</code> (ou nunca realizados).</p>
+            <p><strong>Sem acompanhamento (<button class="field-jump" data-dict="sem_acompanhamento_pre_dm">sem_acompanhamento_pre_dm</button> = 'Sim'):</strong> <code>dias_desde_ultima_consulta &gt; 180</code> <strong>OU</strong> sem monitoramento glicêmico &gt; 180 dias (HbA1c e glicemia) <strong>OU</strong> <code>baixa_longitudinalidade = TRUE</code>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.3 LISTAGEM NOMINAL -->
+      <div class="guide-block" id="ind-perfil-cuidado">
+        <p class="guide-kicker">1.3 · Listagem Nominal</p>
+        <h4 class="guide-title">Perfil do Cuidado — O que significa "Indefinido"?</h4>
+        <p class="guide-text">Na Listagem Nominal, a coluna <strong>Perfil do Cuidado</strong> corresponde ao campo <button class="field-jump" data-dict="perfil_cuidado_365d">perfil_cuidado_365d</button>, que resume o padrão de acompanhamento profissional do usuário na APS nos <strong>últimos 365 dias</strong> (categorias típicas: <em>Compartilhado</em>, <em>Médico centrado</em>, <em>Enfermagem centrado</em>, <em>Sem consultas</em> e <em>Indefinido</em>).</p>
+
+        <div class="mm-callout mm-callout--note">
+          <div class="mm-callout__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div>
+          <div>
+            <h4>Significado de "Indefinido" e por que pacientes com consulta médica/enfermagem podem aparecer nessa categoria</h4>
+            <p>A classificação <strong>"Indefinido"</strong> indica que o algoritmo da tabela base (<code>projeto_cronicos_v2</code>) <strong>não conseguiu enquadrar o padrão de consultas dos últimos 365 dias</strong> em nenhuma das categorias principais (<em>Compartilhado</em>, <em>Médico centrado</em>, <em>Enfermagem centrado</em> ou <em>Sem consultas</em>), direcionando o registro para a ramificação residual (<code>ELSE</code>).</p>
+            <p>Um paciente que possui registro de consulta médica e/ou de enfermagem pode constar como <strong>Indefinido</strong> devido a quatro cenários técnicos principais:</p>
+          </div>
+        </div>
+
+        <ul class="guide-list">
+          <li><strong>1. Consulta fora da janela móvel de 365 dias:</strong> o campo avalia estritamente os últimos 365 dias (<code>_365d</code>). Consultas médicas ou de enfermagem realizadas há mais de 1 ano aparecem no histórico do prontuário (<code>consultas_total_historico</code>), mas não compõem o perfil anual.</li>
+          <li><strong>2. Especialidade/CBO do profissional ausente ou fora do padrão de texto esperado:</strong> a diferenciação entre consulta médica e de enfermagem depende do preenchimento padronizado de <code>profissional_saude_responsavel.especialidade</code> (ou CBO) em <code>episodio_assistencial</code>. Atendimentos com especialidade nula, genérica ou com grafia não reconhecida pelos filtros de Médico/Enfermeiro não pontuam nas respectivas categorias.</li>
+          <li><strong>3. Atendimentos de outras categorias multiprofissionais na janela de 365 dias:</strong> quando há atendimentos nos últimos 365 dias realizados por outros profissionais (técnico de enfermagem, odontologia, ACS, farmácia, nutrição, eMulti), o usuário tem <code>consultas_365d &gt; 0</code> (portanto não é "Sem consultas"), mas sem consultas médicas nem de enfermagem classificadas — caindo em <em>Indefinido</em>.</li>
+          <li><strong>4. Regra de corte quantitativo ou combinação residual na tabela upstream:</strong> quando o número ou a proporção de consultas médicas vs. de enfermagem nos últimos 365 dias não atinge os limiares definidos para <em>Médico centrado</em>, <em>Enfermagem centrado</em> ou <em>Compartilhado</em>, o registro recai na categoria residual <em>Indefinido</em>.</li>
+        </ul>
+
+        <div class="mm-callout mm-callout--warn">
+          <div class="mm-callout__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg></div>
+          <div>
+            <h4>Nota técnica — Auditoria do caso reportado (consulta médica/enfermagem como Indefinido)</h4>
+            <p>A coluna <code>perfil_cuidado_365d</code> é <strong>herdada diretamente</strong> da tabela upstream <code>rj-sms-sandbox.sub_pav_us.projeto_cronicos_v2</code> (o script <code>diabetes_final</code> não recalcula essa coluna). Para auditar casos específicos em que há consulta médica e/ou de enfermagem válida <strong>dentro dos últimos 365 dias</strong> ainda classificada como <em>Indefinido</em>, é necessário verificar a expressão exata de <code>CASE WHEN</code> e o mapeamento de especialidades/CBOs diretamente no código-fonte de geração da <code>projeto_cronicos_v2</code>.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -232,16 +563,1149 @@ mark{background:var(--highlight);color:var(--ink);border-radius:2px;padding:0 1p
       <div class="section-head">
         <div>
           <p class="eyebrow">Pipeline</p>
-          <h3 class="display">Consulta de Geração</h3>
-          <p class="lead">Consulta BigQuery que gera a tabela consolidada por paciente.</p>
+          <h3 class="display">Consultas de Geração</h3>
+          <p class="lead">Consultas BigQuery que geram as tabelas do painel (<code>diabetes_final</code> e <code>diabetes_treemap_agravos_eq</code>) e a referência de extração de cadastro, exames e CIDs da base upstream.</p>
         </div>
       </div>
-      <div class="mm-code">
-        <div class="mm-code__bar">
-          <span class="mm-code__file">MM_2026_novos_cadastros_stopp_start.sql</span>
-          <button class="mm-btn mm-btn--ghost-dark" id="copy-sql"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>Copiar código</button>
+      <div class="sql-tabs" role="tablist" aria-label="Selecionar consulta SQL">
+        <button class="chip" role="tab" data-sql-tab="dashboard" aria-pressed="true">1 · Dashboard (diabetes_final + agravos)</button>
+        <button class="chip" role="tab" data-sql-tab="base" aria-pressed="false">2 · Referência base (Ficha A, Exames e CIDs)</button>
+      </div>
+      <div class="sql-pane active" id="sql-pane-dashboard">
+        <div class="mm-code">
+          <div class="mm-code__bar">
+            <span class="mm-code__file">diabetes_final_e_agravos.sql</span>
+            <button class="mm-btn mm-btn--ghost-dark" data-copy-sql="sql-code-dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>Copiar código</button>
+          </div>
+          <pre id="sql-code-dashboard">-- =====================================================================================
+-- TABELA ENXUTA PARA DASHBOARD DE DIABETES / PRÉ-DIABETES
+-- Fonte: `rj-sms-sandbox.sub_pav_us.MM_2026_novos_cadastros`
+-- Destino: `rj-sms-sandbox.sub_pav_pet_saude.diabetes_final`
+--
+-- LÓGICA:
+--   DM
+--     - com_lacuna_dm            = lacunas clínicas prioritárias
+--     - com_acompanhamento_dm    = fluxo/periodicidade adequada
+--
+--   PRÉ-DM
+--     - com_lacuna_pre_dm            = ausência de monitoramento glicêmico
+--     - sem_acompanhamento_pre_dm    = fluxo/periodicidade inadequada
+--
+--   PRIORIDADE
+--     - Crítico   = com lacuna + sem acompanhamento
+--     - Alto      = com lacuna + com acompanhamento
+--     - Moderado  = sem lacuna + sem acompanhamento
+--     - Baixo     = sem lacuna + com acompanhamento
+--
+-- OBS:
+--   - mantém nome e data de nascimento para busca no sistema
+--   - CPF não é exposto; é gerado hash
+-- =====================================================================================
+
+CREATE OR REPLACE TABLE `rj-sms-sandbox.sub_pav_pet_saude.diabetes_final` AS
+
+WITH base_filtrada AS (
+  SELECT
+    -- Identificação / demografia
+    cpf,
+    nome,
+    genero,
+    idade,
+    data_nascimento,
+    raca,
+
+    -- Vínculo APS / equipe
+    id_ine_cadastro,
+    nome_esf_cadastro,
+    id_cnes_cadastro,
+    nome_clinica_cadastro,
+    nome_medico_esf_cadastro,
+    nome_enfermeiro_esf_cadastro,
+    area_programatica_cadastro,
+
+    -- Evidência de DM / pré-DM
+    pre_DM,
+    DM,
+    dm_por_cid,
+    dm_por_exames,
+    dm_por_progressao_pre_dm,
+    dm_por_medicamento_forte,
+    DM_sem_CID,
+    provavel_dm1,
+
+    -- Controle glicêmico
+    hba1c_atual,
+    data_hba1c_atual,
+    hba1c_anterior,
+    data_hba1c_anterior,
+    dias_entre_hba1c,
+    dias_desde_ultima_hba1c,
+    tendencia_hba1c,
+    meta_hba1c,
+    meta_hba1c_lacunas,
+    status_controle_glicemico,
+    DM_controlado,
+    DM_piorando,
+    DM_melhorando,
+    dias_dm_controlado,
+    dias_dm_descontrolado,
+    pct_dias_dm_controlado,
+    dias_dm_controlado_365d,
+    dias_dm_descontrolado_365d,
+    pct_dias_dm_controlado_365d,
+
+    glicemia,
+    data_glicemia,
+    dias_desde_ultima_glicemia,
+    ultimas_tres_glicemias,
+    ultimas_tres_A1C,
+
+    -- HAS / pressão arterial
+    HAS,
+    has_por_cid,
+    has_por_medida_critica,
+    has_por_medidas_repetidas,
+    has_por_medicamento,
+    HAS_sem_CID,
+
+    pressao_sistolica,
+    pressao_diastolica,
+    data_ultima_pa,
+    dias_desde_ultima_pa,
+    meta_pas,
+    meta_pad,
+    status_controle_pressorio,
+    tendencia_pa,
+    ultimas_tres_PA,
+
+    -- Antropometria / obesidade
+    peso,
+    data_peso,
+    altura,
+    data_altura,
+    IMC,
+    obesidade_por_IMC,
+    obesidade,
+    obesidade_consolidada,
+
+    -- Perfil lipídico / risco cardiovascular
+    colesterol_total,
+    data_colesterol,
+    hdl,
+    data_hdl,
+    ldl,
+    data_ldl,
+    triglicerides,
+    classificacao_colesterol_total,
+    classificacao_hdl,
+    classificacao_ldl,
+    classificacao_triglicerides,
+
+    dislipidemia,
+    dislipidemia_por_CID,
+    dislipidemia_por_CT,
+    dislipidemia_por_LDL,
+    dislipidemia_por_HDL_baixo,
+    dislipidemia_por_TG,
+
+    risco_cardiovascular,
+
+    -- Rim / doença renal
+    creatinina,
+    data_creatinina,
+    egfr,
+    ckd_stage,
+    IRC,
+    necessita_funcao_renal,
+
+    lacuna_creatinina_HAS_DM,
+    lacuna_IRC_sem_SGLT2,
+    lacuna_IRC_sem_iECA_ou_BRA,
+    data_ultima_SGLT2,
+    dias_desde_ultima_SGLT2,
+    lacuna_DM_complicado_sem_SGLT2,
+
+    -- Pé diabético
+    teve_exame_pe_365d,
+    teve_exame_pe_180d,
+    data_ultimo_exame_pe,
+    dias_desde_ultimo_exame_pe,
+    lacuna_DM_sem_exame_pe_365d,
+    lacuna_DM_sem_exame_pe_180d,
+    lacuna_DM_nunca_teve_exame_pe,
+
+    -- Olhos
+    olhos,
+
+    -- Comorbidades cardiovasculares + hábitos
+    CI,
+    ICC,
+    stroke,
+    vascular_periferica,
+    arritmia,
+    valvular,
+    alcool,
+    tabaco,
+
+    -- Lacunas já existentes
+    lacuna_DM_sem_HbA1c_recente,
+    lacuna_DM_descontrolado,
+    lacuna_DM_hba1c_nao_solicitado,
+    lacuna_DM_microalbuminuria_nao_solicitado,
+    lacuna_DM_HAS_PA_descontrolada,
+    lacuna_IMC_HAS_DM,
+    lacuna_colesterol_HAS_DM,
+    lacuna_eas_HAS_DM,
+    lacuna_ecg_HAS_DM,
+    lacuna_PA_hipertenso_180d,
+    lacuna_rastreio_DM_hipertenso,
+    lacuna_rastreio_DM_45mais,
+    lacuna_HAS_descontrolado_menor80,
+    lacuna_HAS_descontrolado_80mais,
+
+    -- Seguimento / longitudinalidade
+    consultas_total_historico,
+    consultas_medicas_historico,
+    consultas_365d,
+    consultas_medicas_365d,
+    data_primeira_consulta,
+    data_ultima_consulta,
+    dias_desde_ultima_consulta,
+    perfil_cuidado_365d,
+    regularidade_acompanhamento,
+    baixa_longitudinalidade,
+
+    -- Tratamento crônico / polifarmácia
+    total_medicamentos_cronicos,
+    nucleo_cronico_atual,
+    data_ultima_prescricao_cronica,
+    dias_desde_ultima_prescricao_cronica,
+    polifarmacia,
+    hiperpolifarmacia
+
+  FROM `rj-sms-sandbox.sub_pav_us.projeto_cronicos_v2`
+  WHERE
+    pre_DM IS NOT NULL
+    OR DM IS NOT NULL
+    OR dm_por_cid IS NOT NULL
+    OR dm_por_exames IS NOT NULL
+    OR dm_por_progressao_pre_dm IS NOT NULL
+    OR dm_por_medicamento_forte IS NOT NULL
+    OR IFNULL(DM_sem_CID, FALSE) = TRUE
+),
+
+cadastro_npront AS (
+  SELECT
+    SAFE_CAST(cpf AS STRING) AS cpf,
+    SAFE_CAST(id_cnes AS STRING) AS id_cnes,
+    ANY_VALUE(npront) AS npront
+  FROM `rj-sms.brutos_prontuario_vitacare_historico.cadastro`
+  GROUP BY 1, 2
+),
+
+base_com_regras AS (
+  SELECT
+    -- Identificação
+    TO_HEX(SHA256(CAST(cpf AS STRING))) AS id_paciente,
+    cpf,
+    nome,
+    genero,
+    idade,
+    data_nascimento,
+    raca,
+
+    -- Equipe
+    id_ine_cadastro,
+    nome_esf_cadastro,
+    id_cnes_cadastro,
+    nome_clinica_cadastro,
+    nome_medico_esf_cadastro,
+    nome_enfermeiro_esf_cadastro,
+    area_programatica_cadastro,
+
+    -- Evidência de DM / pré-DM
+    pre_DM,
+    DM,
+    dm_por_cid,
+    dm_por_exames,
+    dm_por_progressao_pre_dm,
+    dm_por_medicamento_forte,
+    DM_sem_CID,
+    provavel_dm1,
+
+    -- Controle glicêmico
+    hba1c_atual,
+    data_hba1c_atual,
+    hba1c_anterior,
+    data_hba1c_anterior,
+    dias_entre_hba1c,
+    dias_desde_ultima_hba1c,
+    tendencia_hba1c,
+    meta_hba1c,
+    meta_hba1c_lacunas,
+    status_controle_glicemico,
+    DM_controlado,
+    DM_piorando,
+    DM_melhorando,
+    dias_dm_controlado,
+    dias_dm_descontrolado,
+    pct_dias_dm_controlado,
+    dias_dm_controlado_365d,
+    dias_dm_descontrolado_365d,
+    pct_dias_dm_controlado_365d,
+    glicemia,
+    data_glicemia,
+    dias_desde_ultima_glicemia,
+    ultimas_tres_glicemias,
+    ultimas_tres_A1C,
+
+    -- HAS / PA
+    HAS,
+    has_por_cid,
+    has_por_medida_critica,
+    has_por_medidas_repetidas,
+    has_por_medicamento,
+    HAS_sem_CID,
+    pressao_sistolica,
+    pressao_diastolica,
+    data_ultima_pa,
+    dias_desde_ultima_pa,
+    meta_pas,
+    meta_pad,
+    status_controle_pressorio,
+    tendencia_pa,
+    ultimas_tres_PA,
+
+    -- IMC / obesidade
+    peso,
+    data_peso,
+    altura,
+    data_altura,
+    IMC,
+    obesidade_por_IMC,
+    obesidade,
+    obesidade_consolidada,
+
+    -- Lipídios / risco cardiovascular
+    colesterol_total,
+    data_colesterol,
+    hdl,
+    data_hdl,
+    ldl,
+    data_ldl,
+    triglicerides,
+    classificacao_colesterol_total,
+    classificacao_hdl,
+    classificacao_ldl,
+    classificacao_triglicerides,
+    dislipidemia,
+    dislipidemia_por_CID,
+    dislipidemia_por_CT,
+    dislipidemia_por_LDL,
+    dislipidemia_por_HDL_baixo,
+    dislipidemia_por_TG,
+    risco_cardiovascular,
+
+    -- Rim
+    creatinina,
+    data_creatinina,
+    egfr,
+    ckd_stage,
+    IRC,
+    necessita_funcao_renal,
+    lacuna_creatinina_HAS_DM,
+    lacuna_IRC_sem_SGLT2,
+    lacuna_IRC_sem_iECA_ou_BRA,
+    data_ultima_SGLT2,
+    dias_desde_ultima_SGLT2,
+    lacuna_DM_complicado_sem_SGLT2,
+
+    -- Pé diabético
+    teve_exame_pe_365d,
+    teve_exame_pe_180d,
+    data_ultimo_exame_pe,
+    dias_desde_ultimo_exame_pe,
+    lacuna_DM_sem_exame_pe_365d,
+    lacuna_DM_sem_exame_pe_180d,
+    lacuna_DM_nunca_teve_exame_pe,
+
+    -- Olhos
+    olhos,
+
+    -- Comorbidades + hábitos
+    CI,
+    ICC,
+    stroke,
+    vascular_periferica,
+    arritmia,
+    valvular,
+    alcool IS NOT NULL AS tem_alcool,
+    tabaco IS NOT NULL AS tem_tabagismo,
+
+    -- Lacunas originais
+    lacuna_DM_sem_HbA1c_recente,
+    lacuna_DM_descontrolado,
+    lacuna_DM_hba1c_nao_solicitado,
+    lacuna_DM_microalbuminuria_nao_solicitado,
+    lacuna_DM_HAS_PA_descontrolada,
+    lacuna_IMC_HAS_DM,
+    lacuna_colesterol_HAS_DM,
+    lacuna_eas_HAS_DM,
+    lacuna_ecg_HAS_DM,
+    lacuna_PA_hipertenso_180d,
+    lacuna_rastreio_DM_hipertenso,
+    lacuna_rastreio_DM_45mais,
+    lacuna_HAS_descontrolado_menor80,
+    lacuna_HAS_descontrolado_80mais,
+
+    -- Seguimento / longitudinalidade
+    consultas_total_historico,
+    consultas_medicas_historico,
+    consultas_365d,
+    consultas_medicas_365d,
+    data_primeira_consulta,
+    data_ultima_consulta,
+    dias_desde_ultima_consulta,
+    perfil_cuidado_365d,
+    regularidade_acompanhamento,
+    baixa_longitudinalidade,
+
+    -- Tratamento crônico / polifarmácia
+    total_medicamentos_cronicos,
+    nucleo_cronico_atual,
+    data_ultima_prescricao_cronica,
+    dias_desde_ultima_prescricao_cronica,
+    polifarmacia,
+    hiperpolifarmacia,
+
+    -- =========================================================
+    -- DM: lacunas clínicas prioritárias
+    -- =========================================================
+    CASE
+      WHEN
+        IFNULL(DM_sem_CID, FALSE)
+        OR IFNULL(lacuna_DM_descontrolado, FALSE)
+        OR IFNULL(lacuna_DM_sem_HbA1c_recente, FALSE)
+        OR IFNULL(lacuna_DM_nunca_teve_exame_pe, FALSE)
+        OR IFNULL(lacuna_DM_sem_exame_pe_365d, FALSE)
+        OR IFNULL(lacuna_IRC_sem_SGLT2, FALSE)
+        OR IFNULL(lacuna_IRC_sem_iECA_ou_BRA, FALSE)
+      THEN 'Sim'
+      ELSE 'Não'
+    END AS com_lacuna_dm,
+
+    -- =========================================================
+    -- DM: acompanhamento adequado
+    -- Descontrolado/piorando = 90 dias
+    -- Estável = 180 dias
+    -- =========================================================
+    CASE
+      WHEN
+        DM IS NOT NULL
+        AND (
+          (
+            (IFNULL(DM_piorando, FALSE) = TRUE OR IFNULL(lacuna_DM_descontrolado, FALSE) = TRUE)
+            AND IFNULL(dias_desde_ultima_consulta, 999999) &lt;= 90
+            AND IFNULL(dias_desde_ultima_hba1c, 999999) &lt;= 90
+          )
+          OR
+          (
+            (IFNULL(DM_piorando, FALSE) = FALSE AND IFNULL(lacuna_DM_descontrolado, FALSE) = FALSE)
+            AND IFNULL(dias_desde_ultima_consulta, 999999) &lt;= 180
+            AND IFNULL(dias_desde_ultima_hba1c, 999999) &lt;= 180
+          )
+        )
+      THEN 'Sim'
+      ELSE 'Não'
+    END AS com_acompanhamento_dm,
+
+    -- =========================================================
+    -- PRÉ-DM: lacuna conservadora
+    -- =========================================================
+    CASE
+      WHEN
+        pre_DM IS NOT NULL
+        AND DM IS NULL
+        AND IFNULL(dias_desde_ultima_hba1c, 999999) &gt; 180
+        AND IFNULL(dias_desde_ultima_glicemia, 999999) &gt; 180
+      THEN 'Sim'
+      ELSE 'Não'
+    END AS com_lacuna_pre_dm,
+
+    -- =========================================================
+    -- PRÉ-DM: sem acompanhamento
+    -- =========================================================
+    CASE
+      WHEN
+        pre_DM IS NOT NULL
+        AND DM IS NULL
+        AND (
+          IFNULL(dias_desde_ultima_consulta, 999999) &gt; 180
+          OR (
+            IFNULL(dias_desde_ultima_hba1c, 999999) &gt; 180
+            AND IFNULL(dias_desde_ultima_glicemia, 999999) &gt; 180
+          )
+          OR IFNULL(baixa_longitudinalidade, FALSE) = TRUE
+        )
+      THEN 'Sim'
+      ELSE 'Não'
+    END AS sem_acompanhamento_pre_dm
+
+  FROM base_filtrada
+)
+
+SELECT
+  t.*,
+  c.npront,
+
+  -- =========================================================
+  -- DM: motivo principal
+  -- =========================================================
+  CASE
+    WHEN IFNULL(t.lacuna_DM_descontrolado, FALSE) THEN 'DM descontrolado'
+    WHEN IFNULL(t.lacuna_DM_sem_HbA1c_recente, FALSE) THEN 'Sem HbA1c recente'
+    WHEN IFNULL(t.lacuna_DM_nunca_teve_exame_pe, FALSE) THEN 'Nunca teve exame de pe'
+    WHEN IFNULL(t.lacuna_DM_sem_exame_pe_365d, FALSE) THEN 'Sem exame de pe &gt;365d'
+    WHEN IFNULL(t.lacuna_IRC_sem_SGLT2, FALSE) THEN 'IRC sem SGLT2'
+    WHEN IFNULL(t.lacuna_IRC_sem_iECA_ou_BRA, FALSE) THEN 'IRC sem IECA ou BRA'
+    WHEN IFNULL(t.DM_sem_CID, FALSE) THEN 'DM sem CID'
+    ELSE NULL
+  END AS motivo_alerta_principal,
+
+  -- =========================================================
+  -- DM: resumo
+  -- =========================================================
+  ARRAY_TO_STRING(
+    ARRAY(
+      SELECT item
+      FROM UNNEST([
+        IF(IFNULL(t.DM_sem_CID, FALSE), 'DM sem CID', NULL),
+        IF(IFNULL(t.lacuna_DM_descontrolado, FALSE), 'DM descontrolado', NULL),
+        IF(IFNULL(t.lacuna_DM_sem_HbA1c_recente, FALSE), 'Sem HbA1c recente', NULL),
+        IF(IFNULL(t.lacuna_DM_nunca_teve_exame_pe, FALSE), 'Nunca teve exame de pe', NULL),
+        IF(IFNULL(t.lacuna_DM_sem_exame_pe_365d, FALSE), 'Sem exame de pe &gt;365d', NULL),
+        IF(IFNULL(t.lacuna_IRC_sem_SGLT2, FALSE), 'IRC sem SGLT2', NULL),
+        IF(IFNULL(t.lacuna_IRC_sem_iECA_ou_BRA, FALSE), 'IRC sem IECA ou BRA', NULL)
+      ]) AS item
+      WHERE item IS NOT NULL
+    ),
+    '; '
+  ) AS lacunas_resumo,
+
+  -- =========================================================
+  -- NOVOS CAMPOS DE AUDITORIA - DM
+  -- =========================================================
+  CASE
+    WHEN DM IS NOT NULL AND IFNULL(DM_sem_CID, FALSE) THEN TRUE
+    ELSE FALSE
+  END AS flag_dm_sem_cid,
+
+  CASE
+    WHEN DM IS NOT NULL AND IFNULL(lacuna_DM_descontrolado, FALSE) THEN TRUE
+    ELSE FALSE
+  END AS flag_dm_descontrolado,
+
+  CASE
+    WHEN DM IS NOT NULL AND IFNULL(lacuna_DM_sem_HbA1c_recente, FALSE) THEN TRUE
+    ELSE FALSE
+  END AS flag_dm_sem_hba1c_recente,
+
+  CASE
+    WHEN DM IS NOT NULL AND IFNULL(lacuna_DM_nunca_teve_exame_pe, FALSE) THEN TRUE
+    ELSE FALSE
+  END AS flag_dm_nunca_exame_pe,
+
+  CASE
+    WHEN DM IS NOT NULL AND IFNULL(lacuna_DM_sem_exame_pe_365d, FALSE) THEN TRUE
+    ELSE FALSE
+  END AS flag_dm_sem_exame_pe_365d,
+
+  CASE
+    WHEN DM IS NOT NULL AND IFNULL(lacuna_DM_sem_exame_pe_180d, FALSE) THEN TRUE
+    ELSE FALSE
+  END AS flag_dm_sem_exame_pe_180d,
+
+  CASE
+    WHEN DM IS NOT NULL AND IFNULL(lacuna_IRC_sem_SGLT2, FALSE) THEN TRUE
+    ELSE FALSE
+  END AS flag_dm_irc_sem_sglt2,
+
+  CASE
+    WHEN DM IS NOT NULL AND IFNULL(lacuna_IRC_sem_iECA_ou_BRA, FALSE) THEN TRUE
+    ELSE FALSE
+  END AS flag_dm_irc_sem_ieca_bra,
+
+  CASE
+    WHEN DM IS NOT NULL AND IFNULL(lacuna_PA_hipertenso_180d, FALSE) THEN TRUE
+    ELSE FALSE
+  END AS flag_dm_pa_hipertenso_180d,
+
+  CASE
+    WHEN DM IS NOT NULL AND IFNULL(lacuna_HAS_descontrolado_menor80, FALSE) THEN TRUE
+    ELSE FALSE
+  END AS flag_dm_has_descontrolado_menor80,
+
+  CASE
+    WHEN DM IS NOT NULL AND IFNULL(lacuna_HAS_descontrolado_80mais, FALSE) THEN TRUE
+    ELSE FALSE
+  END AS flag_dm_has_descontrolado_80mais,
+
+  CASE
+    WHEN DM IS NOT NULL AND IFNULL(lacuna_rastreio_DM_hipertenso, FALSE) THEN TRUE
+    ELSE FALSE
+  END AS flag_dm_rastreio_hipertenso,
+
+  CASE
+    WHEN DM IS NOT NULL AND IFNULL(lacuna_rastreio_DM_45mais, FALSE) THEN TRUE
+    ELSE FALSE
+  END AS flag_dm_rastreio_45mais,
+
+  -- =========================================================
+  -- NOVOS CAMPOS DE AUDITORIA - ACOMPANHAMENTO DM
+  -- =========================================================
+  CASE
+    WHEN DM IS NOT NULL
+         AND (IFNULL(DM_piorando, FALSE) = TRUE OR IFNULL(lacuna_DM_descontrolado, FALSE) = TRUE)
+    THEN TRUE
+    ELSE FALSE
+  END AS flag_dm_precisa_regra_90d,
+
+  CASE
+    WHEN DM IS NOT NULL
+         AND NOT (IFNULL(DM_piorando, FALSE) = TRUE OR IFNULL(lacuna_DM_descontrolado, FALSE) = TRUE)
+    THEN TRUE
+    ELSE FALSE
+  END AS flag_dm_precisa_regra_180d,
+
+  CASE
+    WHEN DM IS NOT NULL AND IFNULL(dias_desde_ultima_consulta, 999999) &lt;= 90 THEN TRUE
+    ELSE FALSE
+  END AS flag_dm_consulta_90d_ok,
+
+  CASE
+    WHEN DM IS NOT NULL AND IFNULL(dias_desde_ultima_consulta, 999999) &lt;= 180 THEN TRUE
+    ELSE FALSE
+  END AS flag_dm_consulta_180d_ok,
+
+  CASE
+    WHEN DM IS NOT NULL AND IFNULL(dias_desde_ultima_hba1c, 999999) &lt;= 90 THEN TRUE
+    ELSE FALSE
+  END AS flag_dm_hba1c_90d_ok,
+
+  CASE
+    WHEN DM IS NOT NULL AND IFNULL(dias_desde_ultima_hba1c, 999999) &lt;= 180 THEN TRUE
+    ELSE FALSE
+  END AS flag_dm_hba1c_180d_ok,
+
+  CASE
+    WHEN DM IS NOT NULL
+         AND (IFNULL(DM_piorando, FALSE) = TRUE OR IFNULL(lacuna_DM_descontrolado, FALSE) = TRUE)
+         AND IFNULL(dias_desde_ultima_consulta, 999999) &lt;= 90
+         AND IFNULL(dias_desde_ultima_hba1c, 999999) &lt;= 90
+    THEN TRUE
+    ELSE FALSE
+  END AS flag_dm_acompanhamento_ok_regra_90d,
+
+  CASE
+    WHEN DM IS NOT NULL
+         AND NOT (IFNULL(DM_piorando, FALSE) = TRUE OR IFNULL(lacuna_DM_descontrolado, FALSE) = TRUE)
+         AND IFNULL(dias_desde_ultima_consulta, 999999) &lt;= 180
+         AND IFNULL(dias_desde_ultima_hba1c, 999999) &lt;= 180
+    THEN TRUE
+    ELSE FALSE
+  END AS flag_dm_acompanhamento_ok_regra_180d,
+
+  -- =========================================================
+  -- NOVOS CAMPOS DE AUDITORIA - PRÉ-DM
+  -- =========================================================
+  CASE
+    WHEN pre_DM IS NOT NULL
+         AND DM IS NULL
+         AND IFNULL(dias_desde_ultima_hba1c, 999999) &gt; 180
+         AND IFNULL(dias_desde_ultima_glicemia, 999999) &gt; 180
+    THEN TRUE
+    ELSE FALSE
+  END AS flag_pre_dm_sem_monitoramento_glicemico_180d,
+
+  CASE
+    WHEN pre_DM IS NOT NULL
+         AND DM IS NULL
+         AND IFNULL(dias_desde_ultima_consulta, 999999) &gt; 180
+    THEN TRUE
+    ELSE FALSE
+  END AS flag_pre_dm_sem_consulta_180d,
+
+  CASE
+    WHEN pre_DM IS NOT NULL
+         AND DM IS NULL
+         AND (
+           (data_hba1c_atual IS NULL OR DATE(data_hba1c_atual) &lt; DATE_SUB(CURRENT_DATE(), INTERVAL 365 DAY))
+           AND
+           (data_glicemia IS NULL OR DATE(data_glicemia) &lt; DATE_SUB(CURRENT_DATE(), INTERVAL 365 DAY))
+         )
+    THEN TRUE
+    ELSE FALSE
+  END AS sem_exame_ultimo_ano_pre_dm,
+
+  CASE
+    WHEN pre_DM IS NOT NULL
+         AND DM IS NULL
+         AND regularidade_acompanhamento = 'sem_acompanhamento'
+    THEN TRUE
+    ELSE FALSE
+  END AS sem_acompanhamento_pre_dm_flag,
+
+  CASE
+    WHEN pre_DM IS NOT NULL
+         AND DM IS NULL
+         AND (IFNULL(obesidade_por_IMC, FALSE) = TRUE OR IFNULL(IMC, 0) &gt;= 30)
+         AND IFNULL(dias_desde_ultima_hba1c, 999999) &gt; 180
+         AND IFNULL(dias_desde_ultima_glicemia, 999999) &gt; 180
+    THEN TRUE
+    ELSE FALSE
+  END AS flag_pre_dm_obesidade_sem_monitoramento,
+
+  CASE
+    WHEN pre_DM IS NOT NULL
+         AND DM IS NULL
+         AND HAS IS NOT NULL
+         AND IFNULL(dias_desde_ultima_hba1c, 999999) &gt; 180
+         AND IFNULL(dias_desde_ultima_glicemia, 999999) &gt; 180
+    THEN TRUE
+    ELSE FALSE
+  END AS flag_pre_dm_has_sem_monitoramento,
+
+  CASE
+    WHEN pre_DM IS NOT NULL
+         AND DM IS NULL
+         AND IFNULL(baixa_longitudinalidade, FALSE) = TRUE
+    THEN TRUE
+    ELSE FALSE
+  END AS flag_pre_dm_baixa_longitudinalidade,
+
+  -- =========================================================
+  -- NOVOS CAMPOS DE AUDITORIA - ACOMPANHAMENTO PRÉ-DM
+  -- =========================================================
+  CASE
+    WHEN pre_DM IS NOT NULL
+         AND DM IS NULL
+         AND IFNULL(dias_desde_ultima_consulta, 999999) &lt;= 180
+    THEN TRUE
+    ELSE FALSE
+  END AS flag_pre_dm_consulta_180d_ok,
+
+  CASE
+    WHEN pre_DM IS NOT NULL
+         AND DM IS NULL
+         AND IFNULL(dias_desde_ultima_hba1c, 999999) &lt;= 180
+    THEN TRUE
+    ELSE FALSE
+  END AS flag_pre_dm_hba1c_180d_ok,
+
+  CASE
+    WHEN pre_DM IS NOT NULL
+         AND DM IS NULL
+         AND IFNULL(dias_desde_ultima_glicemia, 999999) &lt;= 180
+    THEN TRUE
+    ELSE FALSE
+  END AS flag_pre_dm_glicemia_180d_ok,
+
+  CASE
+    WHEN pre_DM IS NOT NULL
+         AND DM IS NULL
+         AND (
+           IFNULL(dias_desde_ultima_hba1c, 999999) &lt;= 180
+           OR IFNULL(dias_desde_ultima_glicemia, 999999) &lt;= 180
+         )
+    THEN TRUE
+    ELSE FALSE
+  END AS flag_pre_dm_monitoramento_180d_ok,
+
+  CASE
+    WHEN pre_DM IS NOT NULL
+         AND DM IS NULL
+         AND IFNULL(baixa_longitudinalidade, FALSE) = FALSE
+    THEN TRUE
+    ELSE FALSE
+  END AS flag_pre_dm_sem_baixa_longitudinalidade,
+
+  CASE
+    WHEN pre_DM IS NOT NULL
+         AND DM IS NULL
+         AND IFNULL(dias_desde_ultima_consulta, 999999) &lt;= 180
+         AND (
+           IFNULL(dias_desde_ultima_hba1c, 999999) &lt;= 180
+           OR IFNULL(dias_desde_ultima_glicemia, 999999) &lt;= 180
+         )
+    THEN TRUE
+    ELSE FALSE
+  END AS flag_pre_dm_acompanhamento_fluxo_ok,
+
+  -- =========================================================
+  -- PRÉ-DM: motivo principal
+  -- =========================================================
+  CASE
+    WHEN
+      t.pre_DM IS NOT NULL
+      AND t.DM IS NULL
+      AND IFNULL(t.dias_desde_ultima_hba1c, 999999) &gt; 180
+      AND IFNULL(t.dias_desde_ultima_glicemia, 999999) &gt; 180
+    THEN 'Pre-DM sem monitoramento glicemico'
+    ELSE NULL
+  END AS motivo_alerta_principal_pre_dm,
+
+  -- =========================================================
+  -- PRÉ-DM: resumo
+  -- =========================================================
+  CASE
+    WHEN
+      t.pre_DM IS NOT NULL
+      AND t.DM IS NULL
+      AND IFNULL(t.dias_desde_ultima_hba1c, 999999) &gt; 180
+      AND IFNULL(t.dias_desde_ultima_glicemia, 999999) &gt; 180
+    THEN 'Pre-DM sem monitoramento glicemico'
+    ELSE NULL
+  END AS lacunas_resumo_pre_dm,
+
+  -- =========================================================
+  -- Prioridade DM
+  -- =========================================================
+  CASE
+    WHEN t.com_lacuna_dm = 'Sim' AND t.com_acompanhamento_dm = 'Não' THEN 'Crítico'
+    WHEN t.com_lacuna_dm = 'Sim' AND t.com_acompanhamento_dm = 'Sim' THEN 'Alto'
+    WHEN t.com_lacuna_dm = 'Não' AND t.com_acompanhamento_dm = 'Não' AND t.DM IS NOT NULL THEN 'Moderado'
+    WHEN t.com_lacuna_dm = 'Não' AND t.com_acompanhamento_dm = 'Sim' AND t.DM IS NOT NULL THEN 'Baixo'
+    ELSE NULL
+  END AS prioridade_dm,
+
+  -- =========================================================
+  -- Prioridade pré-DM
+  -- =========================================================
+  CASE
+    WHEN t.com_lacuna_pre_dm = 'Sim' AND t.sem_acompanhamento_pre_dm = 'Sim' THEN 'Crítico'
+    WHEN t.com_lacuna_pre_dm = 'Sim' AND t.sem_acompanhamento_pre_dm = 'Não' THEN 'Alto'
+    WHEN t.com_lacuna_pre_dm = 'Não' AND t.sem_acompanhamento_pre_dm = 'Sim' AND t.pre_DM IS NOT NULL AND t.DM IS NULL THEN 'Moderado'
+    WHEN t.com_lacuna_pre_dm = 'Não' AND t.sem_acompanhamento_pre_dm = 'Não' AND t.pre_DM IS NOT NULL AND t.DM IS NULL THEN 'Baixo'
+    ELSE NULL
+  END AS prioridade_pre_dm,
+
+  -- =========================================================
+  -- Nível de alerta geral
+  -- Prioriza DM quando houver DM estabelecido
+  -- =========================================================
+  CASE
+    WHEN t.DM IS NOT NULL THEN
+      CASE
+        WHEN t.com_lacuna_dm = 'Sim' AND t.com_acompanhamento_dm = 'Não' THEN 'Crítico'
+        WHEN t.com_lacuna_dm = 'Sim' AND t.com_acompanhamento_dm = 'Sim' THEN 'Alto'
+        WHEN t.com_lacuna_dm = 'Não' AND t.com_acompanhamento_dm = 'Não' THEN 'Moderado'
+        WHEN t.com_lacuna_dm = 'Não' AND t.com_acompanhamento_dm = 'Sim' THEN 'Baixo'
+        ELSE NULL
+      END
+    WHEN t.pre_DM IS NOT NULL AND t.DM IS NULL THEN
+      CASE
+        WHEN t.com_lacuna_pre_dm = 'Sim' AND t.sem_acompanhamento_pre_dm = 'Sim' THEN 'Crítico'
+        WHEN t.com_lacuna_pre_dm = 'Sim' AND t.sem_acompanhamento_pre_dm = 'Não' THEN 'Alto'
+        WHEN t.com_lacuna_pre_dm = 'Não' AND t.sem_acompanhamento_pre_dm = 'Sim' THEN 'Moderado'
+        WHEN t.com_lacuna_pre_dm = 'Não' AND t.sem_acompanhamento_pre_dm = 'Não' THEN 'Baixo'
+        ELSE NULL
+      END
+    ELSE NULL
+  END AS nivel_alerta_geral
+
+FROM base_com_regras t
+LEFT JOIN cadastro_npront c
+  ON SAFE_CAST(t.cpf AS STRING) = c.cpf
+ AND SAFE_CAST(t.id_cnes_cadastro AS STRING) = c.id_cnes;
+
+
+ -- =====================================================================================
+-- TABELA AUXILIAR DE AGRAVOS EM PESSOAS COM DIABETES
+-- Agregada por AP / unidade / equipe, incluindo pacientes sem equipe ou CPF
+-- Fonte: `rj-sms-sandbox.sub_pav_pet_saude.diabetes_final`
+-- Destino: `rj-sms-sandbox.sub_pav_pet_saude.diabetes_treemap_agravos_eq`
+-- =====================================================================================
+
+CREATE OR REPLACE TABLE `rj-sms-sandbox.sub_pav_pet_saude.diabetes_treemap_agravos_eq` AS
+
+WITH base_dm AS (
+  SELECT
+    -- Substitui nulos para garantir que todos os pacientes sejam agregados
+    COALESCE(area_programatica_cadastro, 'SEM AP') AS area_programatica_cadastro,
+    COALESCE(id_cnes_cadastro, 'SEM CNES') AS id_cnes_cadastro,
+    COALESCE(nome_clinica_cadastro, 'SEM CLINICA') AS nome_clinica_cadastro,
+    COALESCE(id_ine_cadastro, 'SEM INE') AS id_ine_cadastro,
+    COALESCE(nome_esf_cadastro, 'SEM EQUIPE') AS nome_esf_cadastro,
+
+    id_paciente,
+
+    HAS,
+    obesidade,
+    obesidade_por_IMC,
+    dislipidemia,
+    dislipidemia_por_CID,
+    dislipidemia_por_CT,
+    dislipidemia_por_LDL,
+    dislipidemia_por_HDL_baixo,
+    dislipidemia_por_TG,
+    IRC,
+    CI,
+    ICC,
+    stroke,
+    vascular_periferica,
+    arritmia,
+    valvular,
+    olhos,
+    tem_tabagismo,
+    tem_alcool
+
+  FROM `rj-sms-sandbox.sub_pav_pet_saude.diabetes_final`
+  WHERE DM IS NOT NULL
+),
+
+denominador AS (
+  SELECT
+    area_programatica_cadastro,
+    id_cnes_cadastro,
+    nome_clinica_cadastro,
+    id_ine_cadastro,
+    nome_esf_cadastro,
+    COUNT(*) AS total_pessoas_dm
+  FROM base_dm
+  GROUP BY 1,2,3,4,5
+),
+
+agravos AS (
+  -- HAS
+  SELECT
+    area_programatica_cadastro,
+    id_cnes_cadastro,
+    nome_clinica_cadastro,
+    id_ine_cadastro,
+    nome_esf_cadastro,
+    'Metabólico' AS categoria,
+    'HAS' AS agravo,
+    COUNT(IF(HAS IS NOT NULL, 1, NULL)) AS n_pessoas
+  FROM base_dm
+  GROUP BY 1,2,3,4,5
+
+  UNION ALL
+
+  -- Obesidade (apenas pela coluna obesidade, sem IMC)
+  SELECT
+    area_programatica_cadastro,
+    id_cnes_cadastro,
+    nome_clinica_cadastro,
+    id_ine_cadastro,
+    nome_esf_cadastro,
+    'Metabólico' AS categoria,
+    'Obesidade' AS agravo,
+    COUNT(IF(obesidade IS NOT NULL, 1, NULL)) AS n_pessoas
+  FROM base_dm
+  GROUP BY 1,2,3,4,5
+
+  UNION ALL
+
+  -- Dislipidemia
+  SELECT
+    area_programatica_cadastro,
+    id_cnes_cadastro,
+    nome_clinica_cadastro,
+    id_ine_cadastro,
+    nome_esf_cadastro,
+    'Metabólico' AS categoria,
+    'Dislipidemia' AS agravo,
+    COUNT(IF(
+      dislipidemia IS NOT NULL
+      OR dislipidemia_por_CID IS NOT NULL
+      OR IFNULL(dislipidemia_por_CT, FALSE)
+      OR IFNULL(dislipidemia_por_LDL, FALSE)
+      OR IFNULL(dislipidemia_por_HDL_baixo, FALSE)
+      OR IFNULL(dislipidemia_por_TG, FALSE),
+      1, NULL
+    )) AS n_pessoas
+  FROM base_dm
+  GROUP BY 1,2,3,4,5
+
+  UNION ALL
+
+  -- IRC
+  SELECT
+    area_programatica_cadastro,
+    id_cnes_cadastro,
+    nome_clinica_cadastro,
+    id_ine_cadastro,
+    nome_esf_cadastro,
+    'Renal' AS categoria,
+    'IRC' AS agravo,
+    COUNT(IF(IRC IS NOT NULL, 1, NULL)) AS n_pessoas
+  FROM base_dm
+  GROUP BY 1,2,3,4,5
+
+  UNION ALL
+
+  -- Cardiopatia isquêmica
+  SELECT
+    area_programatica_cadastro,
+    id_cnes_cadastro,
+    nome_clinica_cadastro,
+    id_ine_cadastro,
+    nome_esf_cadastro,
+    'Cardiovascular' AS categoria,
+    'Cardiopatia isquêmica' AS agravo,
+    COUNT(IF(CI IS NOT NULL, 1, NULL)) AS n_pessoas
+  FROM base_dm
+  GROUP BY 1,2,3,4,5
+
+  UNION ALL
+
+  -- Insuficiência cardíaca
+  SELECT
+    area_programatica_cadastro,
+    id_cnes_cadastro,
+    nome_clinica_cadastro,
+    id_ine_cadastro,
+    nome_esf_cadastro,
+    'Cardiovascular' AS categoria,
+    'Insuficiência cardíaca' AS agravo,
+    COUNT(IF(ICC IS NOT NULL, 1, NULL)) AS n_pessoas
+  FROM base_dm
+  GROUP BY 1,2,3,4,5
+
+  UNION ALL
+
+  -- AVC
+  SELECT
+    area_programatica_cadastro,
+    id_cnes_cadastro,
+    nome_clinica_cadastro,
+    id_ine_cadastro,
+    nome_esf_cadastro,
+    'Cardiovascular' AS categoria,
+    'AVC' AS agravo,
+    COUNT(IF(stroke IS NOT NULL, 1, NULL)) AS n_pessoas
+  FROM base_dm
+  GROUP BY 1,2,3,4,5
+
+  UNION ALL
+
+  -- Doença vascular periférica
+  SELECT
+    area_programatica_cadastro,
+    id_cnes_cadastro,
+    nome_clinica_cadastro,
+    id_ine_cadastro,
+    nome_esf_cadastro,
+    'Cardiovascular' AS categoria,
+    'Doença vascular periférica' AS agravo,
+    COUNT(IF(vascular_periferica IS NOT NULL, 1, NULL)) AS n_pessoas
+  FROM base_dm
+  GROUP BY 1,2,3,4,5
+
+  UNION ALL
+
+  -- Arritmia
+  SELECT
+    area_programatica_cadastro,
+    id_cnes_cadastro,
+    nome_clinica_cadastro,
+    id_ine_cadastro,
+    nome_esf_cadastro,
+    'Cardiovascular' AS categoria,
+    'Arritmia' AS agravo,
+    COUNT(IF(arritmia IS NOT NULL, 1, NULL)) AS n_pessoas
+  FROM base_dm
+  GROUP BY 1,2,3,4,5
+
+  UNION ALL
+
+  -- Doença valvar
+  SELECT
+    area_programatica_cadastro,
+    id_cnes_cadastro,
+    nome_clinica_cadastro,
+    id_ine_cadastro,
+    nome_esf_cadastro,
+    'Cardiovascular' AS categoria,
+    'Doença valvar' AS agravo,
+    COUNT(IF(valvular IS NOT NULL, 1, NULL)) AS n_pessoas
+  FROM base_dm
+  GROUP BY 1,2,3,4,5
+
+  UNION ALL
+
+  -- Acometimento visual
+  SELECT
+    area_programatica_cadastro,
+    id_cnes_cadastro,
+    nome_clinica_cadastro,
+    id_ine_cadastro,
+    nome_esf_cadastro,
+    'Complicações' AS categoria,
+    'Acometimento visual' AS agravo,
+    COUNT(IF(olhos IS NOT NULL, 1, NULL)) AS n_pessoas
+  FROM base_dm
+  GROUP BY 1,2,3,4,5
+
+  UNION ALL
+
+  -- Tabagismo
+  SELECT
+    area_programatica_cadastro,
+    id_cnes_cadastro,
+    nome_clinica_cadastro,
+    id_ine_cadastro,
+    nome_esf_cadastro,
+    'Hábitos de vida' AS categoria,
+    'Tabagismo' AS agravo,
+    COUNT(IF(IFNULL(tem_tabagismo, FALSE), 1, NULL)) AS n_pessoas
+  FROM base_dm
+  GROUP BY 1,2,3,4,5
+
+  UNION ALL
+
+  -- Uso de álcool
+  SELECT
+    area_programatica_cadastro,
+    id_cnes_cadastro,
+    nome_clinica_cadastro,
+    id_ine_cadastro,
+    nome_esf_cadastro,
+    'Hábitos de vida' AS categoria,
+    'Uso de álcool' AS agravo,
+    COUNT(IF(IFNULL(tem_alcool, FALSE), 1, NULL)) AS n_pessoas
+  FROM base_dm
+  GROUP BY 1,2,3,4,5
+)
+
+SELECT
+  a.area_programatica_cadastro,
+  a.id_cnes_cadastro,
+  a.nome_clinica_cadastro,
+  a.id_ine_cadastro,
+  a.nome_esf_cadastro,
+  a.categoria,
+  a.agravo,
+  a.n_pessoas,
+  d.total_pessoas_dm
+FROM agravos a
+LEFT JOIN denominador d
+  USING (
+    area_programatica_cadastro,
+    id_cnes_cadastro,
+    nome_clinica_cadastro,
+    id_ine_cadastro,
+    nome_esf_cadastro
+  );</pre>
         </div>
-        <pre id="sql-code">-- ============================================================================
+      </div>
+      <div class="sql-pane" id="sql-pane-base">
+        <div class="mm-code">
+          <div class="mm-code__bar">
+            <span class="mm-code__file">extracao_base_morbidades_ref.sql</span>
+            <button class="mm-btn mm-btn--ghost-dark" data-copy-sql="sql-code-base"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>Copiar código</button>
+          </div>
+          <pre id="sql-code-base">-- ============================================================================
 -- TABELA: MM_2026_novos_cadastros_stopp_start
 -- ============================================================================
 -- Objetivo: Consolidação por PACIENTE (1 linha/CPF) com:
@@ -531,6 +1995,7 @@ final AS (
 )
  
 SELECT * FROM final;</pre>
+        </div>
       </div>
     </section>
 
@@ -540,9 +2005,19 @@ SELECT * FROM final;</pre>
         <div>
           <p class="eyebrow">Referência</p>
           <h3 class="display">Dicionário de Dados</h3>
-          <p class="lead">Busque pelos campos presentes na tabela final estruturada. Clique no nome de um campo para copiá-lo.</p>
+          <p class="lead">Busque pelos campos presentes nas tabelas <code>diabetes_final</code> e <code>diabetes_treemap_agravos_eq</code>. Clique no nome de um campo para copiá-lo.</p>
         </div>
         <label class="mm-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg><input type="search" id="search-input" placeholder="Buscar por campo, tipo ou descrição…" aria-label="Buscar no dicionário"></label>
+      </div>
+      <div class="dict-banner">
+        <span><strong>Procurando a regra de um gráfico ou indicador?</strong> Consulte as definições detalhadas por tela do painel:</span>
+        <div class="dict-banner-links">
+          <button class="toc-link" data-goto="indicadores" data-anchor="ind-condicoes">Condições associadas</button>
+          <button class="toc-link" data-goto="indicadores" data-anchor="ind-dm-provaveis">DM prováveis</button>
+          <button class="toc-link" data-goto="indicadores" data-anchor="ind-consultas">Consultas</button>
+          <button class="toc-link" data-goto="indicadores" data-anchor="ind-alertas">Níveis de alerta</button>
+          <button class="toc-link" data-goto="indicadores" data-anchor="ind-perfil-cuidado">Perfil do cuidado</button>
+        </div>
       </div>
       <div class="filters" id="filters" role="group" aria-label="Filtrar por tipo"></div>
       <div class="mm-table-card">
@@ -567,8 +2042,14 @@ const dictionaryData = [
             {
                 field: "id_paciente",
                 type: "STRING",
-                desc: "Identificador único do paciente (CPF na base SMS).",
-                detail: "Extraído de ficha_a.cpf. Sanitizado com REGEXP_REPLACE para remover não-dígitos. Chave de junção entre todas as CTEs."
+                desc: "Identificador único anonimizado do paciente (hash SHA-256 do CPF).",
+                detail: "Em diabetes_final: TO_HEX(SHA256(CAST(cpf AS STRING))). O CPF original é sanitizado a partir de ficha_a.cpf e usado apenas internamente para junções entre CTEs."
+            },
+            {
+                field: "npront",
+                type: "STRING",
+                desc: "Número do prontuário do paciente na unidade de cadastro (Vitacare).",
+                detail: "CTE cadastro_npront: ANY_VALUE(npront) de brutos_prontuario_vitacare_historico.cadastro via LEFT JOIN por CPF e id_cnes_cadastro."
             },
             {
                 field: "nome",
@@ -653,43 +2134,49 @@ const dictionaryData = [
             {
                 field: "DM",
                 type: "DATE",
-                desc: "Data consolidada do diagnóstico de Diabetes Mellitus.",
-                detail: "MIN entre: dm_por_cid, dm_por_exames, dm_por_progressao_pre_dm e dm_por_medicamento_forte. Exceto se apenas metformina e sem outras evidências (tem_apenas_metformina = TRUE)."
+                desc: "Data consolidada do diagnóstico de Diabetes Mellitus (CID registrado ou caso provável).",
+                detail: "MIN entre: dm_por_cid, dm_por_exames, dm_por_progressao_pre_dm e dm_por_medicamento_forte. Exclui pacientes em uso isolado de metformina sem CID e sem exames alterados (tem_apenas_metformina = TRUE). Base para o total de usuários com DM (CID + prováveis) e denominador da tabela de condições associadas.",
+                ref: { anchor: "ind-dm-provaveis", label: "Ver critérios de DM (CID e prováveis)" }
             },
             {
                 field: "dm_por_cid",
                 type: "DATE",
-                desc: "Data de identificação de DM baseada em CID.",
-                detail: "CTE morbidades_por_cid: MIN(entrada_data) onde CID ∈ regex ^(E1[0-4]|O24|H360|H280|G632|G590|G990|N083|M142)."
+                desc: "Data de identificação de DM baseada em CID registrado em episódio assistencial.",
+                detail: "CTE morbidades_por_cid (saude_historico_clinico.episodio_assistencial): MIN(entrada_data) onde CID ∈ regex ^(E1[0-4]|O24|H360|H280|G632|G590|G990|N083|M142). Representa os casos de DM com CID documentado no prontuário.",
+                ref: { anchor: "ind-dm-provaveis", label: "Ver DM com CID vs. prováveis" }
             },
             {
                 field: "dm_por_exames",
                 type: "DATE",
-                desc: "Data de identificação de DM por exames laboratoriais.",
-                detail: "CTE criterios_dm_medidas: MIN(data_coleta) onde glicemia ≥ 126 OU hba1c ≥ 6.5. Fonte: todas_medidas_glicemia (vitacare + episodio_assistencial via tabela PA_A1C_glic_cpf_fix)."
+                desc: "Data de identificação de DM por exames laboratoriais alterados.",
+                detail: "CTE criterios_dm_medidas: MIN(data_coleta) onde glicemia de jejum ≥ 126 mg/dL OU HbA1c ≥ 6,5%. Fontes: saude_historico_clinico.exame + brutos_cientificalab + PA_A1C_glic_cpf_fix. Um dos critérios que classificam casos prováveis de DM (DM_sem_CID).",
+                ref: { anchor: "ind-dm-provaveis", label: "Ver critérios de DM provável" }
             },
             {
                 field: "dm_por_progressao_pre_dm",
                 type: "DATE",
-                desc: "Data de progressão de pré-DM para DM.",
-                detail: "CTE criterios_dm_medidas: 2ª medida com glicemia 100-125 ou HbA1c 5.7-6.4, obtida via ARRAY_AGG[SAFE_OFFSET(1)] ORDER BY data_coleta."
+                desc: "Data de identificação de DM por progressão laboratorial de Pré-DM.",
+                detail: "CTE criterios_dm_medidas: 2ª medida alterada na faixa de pré-diabetes (glicemia 100–125 mg/dL ou HbA1c 5,7–6,4%), obtida via ARRAY_AGG[SAFE_OFFSET(1)] ORDER BY data_coleta. Critério integrante da classificação de DM provável (DM_sem_CID).",
+                ref: { anchor: "ind-dm-provaveis", label: "Ver critérios de DM provável" }
             },
             {
                 field: "dm_por_medicamento_forte",
                 type: "DATE",
-                desc: "Identificação por antidiabéticos orais/insulina.",
-                detail: "CTE criterios_dm_medicamentos: MIN(entrada_data) com REGEXP_CONTAINS no nome do medicamento detectando: GLICLAZIDA, GLIBENCLAMIDA, GLIMEPIRID, GLIPIZIDA, REPAGLINIDA, NATEGLINIDA, PIOGLITAZONA, SITAGLIPTINA, VILDAGLIPTINA, SAXAGLIPTINA, LINAGLIPTINA, EXENATIDA, DULAGLUTIDA, LIXISENATIDA, TIRZEPATIDA, INSULINA e análogos."
+                desc: "Identificação por prescrição de antidiabéticos específicos ou insulina.",
+                detail: "CTE criterios_dm_medicamentos: MIN(entrada_data) detectando prescrição de GLICLAZIDA, GLIBENCLAMIDA, GLIMEPIRID, GLIPIZIDA, REPAGLINIDA, NATEGLINIDA, PIOGLITAZONA, SITAGLIPTINA, VILDAGLIPTINA, SAXAGLIPTINA, LINAGLIPTINA, EXENATIDA, DULAGLUTIDA, LIXISENATIDA, TIRZEPATIDA, INSULINA e análogos. Metformina isolada NÃO entra neste critério.",
+                ref: { anchor: "ind-dm-provaveis", label: "Ver critérios de DM provável" }
             },
             {
                 field: "DM_sem_CID",
                 type: "BOOLEAN",
-                desc: "Paciente com critérios clínicos para DM sem CID registrado.",
-                detail: "TRUE quando dm_por_cid IS NULL AND (dm_por_exames IS NOT NULL OR dm_por_progressao_pre_dm IS NOT NULL OR dm_por_medicamento_forte IS NOT NULL)."
+                desc: "Caso provável de DM: paciente com critérios clínicos/laboratoriais/medicamentosos sem CID de DM registrado.",
+                detail: "TRUE quando dm_por_cid IS NULL AND (dm_por_exames IS NOT NULL OR dm_por_progressao_pre_dm IS NOT NULL OR dm_por_medicamento_forte IS NOT NULL). Exclui uso exclusivo de metformina sem exames alterados. Indica pacientes que precisam de avaliação clínica para confirmação diagnóstica e ativação do CID no prontuário.",
+                ref: { anchor: "ind-dm-provaveis", label: "Ver critérios de DM provável" }
             },
             {
                 field: "provavel_dm1",
                 type: "BOOLEAN",
-                desc: "Classificação provável de Diabetes Tipo 1.",
+                desc: "Classificação provável do subtipo Diabetes Tipo 1 (não confundir com DM_sem_CID).",
                 detail: "TRUE se: (a) CID E10 explícito, OU (b) insulina_exclusiva = TRUE AND diagnóstico antes dos 35 anos. CTE classificacao_tipo_dm: insulina_exclusiva quando usa insulina/análogos SEM antidiabéticos orais."
             },
             {
@@ -739,6 +2226,12 @@ const dictionaryData = [
                 type: "FLOAT",
                 desc: "Meta clínica de HbA1c para o paciente.",
                 detail: "CTE progressao_glicemica: idade < 60 → 7.0; idade ≥ 60 → 7.5. Idosos ≥70 com hba1c < 6.0 são classificados como 'abaixo_da_meta'."
+            },
+            {
+                field: "meta_hba1c_lacunas",
+                type: "FLOAT",
+                desc: "Meta de HbA1c utilizada como referência pelo motor de lacunas.",
+                detail: "Herdado de projeto_cronicos_v2 para avaliação de descontrole glicêmico (lacuna_DM_descontrolado) conforme faixa etária e perfil clínico."
             },
             {
                 field: "status_controle_glicemico",
@@ -835,14 +2328,16 @@ const dictionaryData = [
             {
                 field: "HAS",
                 type: "DATE",
-                desc: "Data consolidada do diagnóstico de Hipertensão Arterial.",
-                detail: "CTE has_dm_consolidado: MIN entre has_por_cid, has_por_medida_critica, has_por_medidas_repetidas, has_por_medicamento."
+                desc: "Data consolidada do diagnóstico de Hipertensão Arterial (critério composto — usado no painel de condições associadas).",
+                detail: "Critério composto (NÃO é apenas CID ativo): MIN entre has_por_cid (CID I10–I16, O10–O11 em episodio_assistencial), has_por_medida_critica (PAS ≥ 180 ou PAD ≥ 110 mmHg), has_por_medidas_repetidas (2+ aferições PAS 140–179 ou PAD 90–109 mmHg) e has_por_medicamento (prescrição de anti-hipertensivos). Coluna utilizada para contagem de HAS em diabetes_treemap_agravos_eq.",
+                ref: { anchor: "ind-habitos-has", label: "Ver origem de HAS vs. hábitos" }
             },
             {
                 field: "has_por_cid",
                 type: "DATE",
-                desc: "Data de identificação de HAS baseada em CID.",
-                detail: "CTE morbidades_por_cid: MIN(entrada_data) com CID ∈ regex ^(I1[0-6]|O1[01])."
+                desc: "Data de identificação de HAS exclusivamente baseada em CID.",
+                detail: "CTE morbidades_por_cid (episodio_assistencial.condicoes): MIN(entrada_data) com CID ∈ regex ^(I1[0-6]|O1[01]). Não é extraída da Ficha A.",
+                ref: { anchor: "ind-condicoes", label: "Ver tabela de condições associadas" }
             },
             {
                 field: "has_por_medida_critica",
@@ -963,14 +2458,15 @@ const dictionaryData = [
             {
                 field: "obesidade",
                 type: "DATE",
-                desc: "Data do diagnóstico de obesidade por CID.",
-                detail: "CTE morbidades_por_cid: MIN(entrada_data) com CID ∈ regex ^E66."
+                desc: "Data do diagnóstico de obesidade por CID (utilizada no painel de condições associadas).",
+                detail: "CTE morbidades_por_cid (episodio_assistencial.condicoes): MIN(entrada_data) com CID ∈ regex ^E66. Atenção: na tabela agregada diabetes_treemap_agravos_eq, Obesidade contabiliza apenas esta coluna (CID), sem incluir IMC ≥ 30.",
+                ref: { anchor: "ind-condicoes", label: "Ver tabela de condições associadas" }
             },
             {
                 field: "obesidade_consolidada",
                 type: "DATE",
                 desc: "Diagnóstico unificado de obesidade (CID ou IMC).",
-                detail: "COALESCE entre obesidade (CID E66) e data do primeiro registro com IMC ≥ 30."
+                detail: "COALESCE entre obesidade (CID E66) e data do primeiro registro com IMC ≥ 30. Disponível na base nominal (não usada no treemap agregado de agravos)."
             },
  
             { group: "Laboratorial / lip\u00eddios" },
@@ -1043,8 +2539,9 @@ const dictionaryData = [
             {
                 field: "dislipidemia",
                 type: "DATE",
-                desc: "Data consolidada de diagnóstico de Dislipidemia.",
-                detail: "MIN entre dislipidemia_por_CID e primeira data com critério laboratorial."
+                desc: "Data consolidada de diagnóstico de Dislipidemia (critério composto: CID ou laboratorial).",
+                detail: "MIN entre dislipidemia_por_CID (CID ^E78 em episodio_assistencial) e primeira data com critério laboratorial (CT ≥ 200, LDL ≥ 130, HDL < 40 ou TG ≥ 150 mg/dL). No painel de condições associadas (diabetes_treemap_agravos_eq), contabiliza qualquer um desses critérios (CID ou laboratorial).",
+                ref: { anchor: "ind-condicoes", label: "Ver tabela de condições associadas" }
             },
             {
                 field: "dislipidemia_por_CID",
@@ -1111,8 +2608,9 @@ const dictionaryData = [
             {
                 field: "IRC",
                 type: "DATE",
-                desc: "Data consolidada do diagnóstico de Insuficiência Renal Crônica.",
-                detail: "CTE morbidades_por_cid: MIN(entrada_data) com CID ∈ regex ^(I120|I131|N03[2-7]|N05[2-7]|N1[89]|N250|Z49[0-2]|Z940|Z992)."
+                desc: "Data do diagnóstico de Insuficiência Renal Crônica (CID em episódio assistencial).",
+                detail: "CTE morbidades_por_cid (episodio_assistencial.condicoes): MIN(entrada_data) com CID ∈ regex ^(I120|I131|N03[2-7]|N05[2-7]|N1[89]|N250|Z49[0-2]|Z940|Z992). Utilizada na contagem de IRC no painel de condições associadas (diabetes_treemap_agravos_eq).",
+                ref: { anchor: "ind-condicoes", label: "Ver tabela de condições associadas" }
             },
             {
                 field: "necessita_funcao_renal",
@@ -1205,56 +2703,65 @@ const dictionaryData = [
             {
                 field: "olhos",
                 type: "DATE",
-                desc: "Data de complicação oftálmica documentada.",
-                detail: "CTE morbidades_por_cid: MIN(entrada_data) com CID ∈ regex ^(H18|H201|H2[56]|H33|H360|H4[026]|H46|H540). Inclui retinopatia, glaucoma e outras complicações oculares."
+                desc: "Acometimento visual: primeira data de registro de CID oftalmológico em episódio assistencial.",
+                detail: "Origem: saude_historico_clinico.episodio_assistencial (UNNEST(condicoes)), CTE morbidades_por_cid (NÃO vem da Ficha A nem de exame de fundo de olho isolado).\nCIDs incluídos — regex ^(H18|H201|H2[56]|H33|H360|H4[026]|H46|H540): H18 (córnea), H20.1 (iridociclite crônica), H25–H26 (catarata), H33 (descolamento/defeitos de retina), H36.0 (retinopatia diabética), H40/H42 (glaucoma), H46 (neurite óptica) e H54.0 (cegueira bilateral). Alimenta 'Acometimento visual' em diabetes_treemap_agravos_eq.",
+                ref: { anchor: "ind-habitos-has", label: "Ver detalhamento de Acometimento Visual" }
             },
             {
                 field: "CI",
                 type: "DATE",
-                desc: "Cardiopatia Isquêmica.",
-                detail: "CTE morbidades_por_cid: MIN(entrada_data) com CID ∈ regex ^(I2[0-5]|Z95[15]). Inclui IAM, angina e procedimentos coronários."
+                desc: "Cardiopatia Isquêmica (CID em episódio assistencial).",
+                detail: "CTE morbidades_por_cid (episodio_assistencial.condicoes): MIN(entrada_data) com CID ∈ regex ^(I2[0-5]|Z95[15]). Inclui angina, IAM, doença isquêmica crônica e procedimentos coronários. Não vem da Ficha A.",
+                ref: { anchor: "ind-condicoes", label: "Ver tabela de condições associadas" }
             },
             {
                 field: "ICC",
                 type: "DATE",
-                desc: "Insuficiência Cardíaca Congestiva.",
-                detail: "CTE morbidades_por_cid: MIN(entrada_data) com CID ∈ regex ^(I110|I13[02]|I42[0-9]|I43|I50|I517|P290)."
+                desc: "Insuficiência Cardíaca Congestiva (CID em episódio assistencial).",
+                detail: "CTE morbidades_por_cid (episodio_assistencial.condicoes): MIN(entrada_data) com CID ∈ regex ^(I110|I13[02]|I42[0-9]|I43|I50|I517|P290). Não vem da Ficha A.",
+                ref: { anchor: "ind-condicoes", label: "Ver tabela de condições associadas" }
             },
             {
                 field: "stroke",
                 type: "DATE",
-                desc: "Acidente Vascular Cerebral (AVC).",
-                detail: "CTE morbidades_por_cid: MIN(entrada_data) com CID ∈ regex ^(I6|G4[56]|H340)."
+                desc: "Acidente Vascular Cerebral — AVC (CID em episódio assistencial).",
+                detail: "CTE morbidades_por_cid (episodio_assistencial.condicoes): MIN(entrada_data) com CID ∈ regex ^(I6|G4[56]|H340). Não vem da Ficha A.",
+                ref: { anchor: "ind-condicoes", label: "Ver tabela de condições associadas" }
             },
             {
                 field: "vascular_periferica",
                 type: "DATE",
-                desc: "Doença Arterial Obstrutiva Periférica.",
-                detail: "CTE morbidades_por_cid: MIN(entrada_data) com CID ∈ regex ^(I7[01]|I73[189]|I77[12]|I79[02]|K55[189]|Z95[89])."
+                desc: "Doença Arterial Obstrutiva Periférica (CID em episódio assistencial).",
+                detail: "CTE morbidades_por_cid (episodio_assistencial.condicoes): MIN(entrada_data) com CID ∈ regex ^(I7[01]|I73[189]|I77[12]|I79[02]|K55[189]|Z95[89]). Não vem da Ficha A.",
+                ref: { anchor: "ind-condicoes", label: "Ver tabela de condições associadas" }
             },
             {
                 field: "arritmia",
                 type: "DATE",
-                desc: "Arritmias cardíacas (ex: Fibrilação Atrial).",
-                detail: "CTE morbidades_por_cid: MIN(entrada_data) com CID ∈ regex ^(I44[1-3]|I45[69]|I4[7-9]|R00[018]|T821|Z45[05]|Z950)."
+                desc: "Arritmias cardíacas, ex.: Fibrilação Atrial (CID em episódio assistencial).",
+                detail: "CTE morbidades_por_cid (episodio_assistencial.condicoes): MIN(entrada_data) com CID ∈ regex ^(I44[1-3]|I45[69]|I4[7-9]|R00[018]|T821|Z45[05]|Z950). Não vem da Ficha A.",
+                ref: { anchor: "ind-condicoes", label: "Ver tabela de condições associadas" }
             },
             {
                 field: "valvular",
                 type: "DATE",
-                desc: "Doença valvular cardíaca.",
-                detail: "CTE morbidades_por_cid: MIN(entrada_data) com CID ∈ regex ^(A520|I0[5-9]|I34|I3[5-9]|Q23[0-3]|Z95[2-4])."
+                desc: "Doença valvular cardíaca (CID em episódio assistencial).",
+                detail: "CTE morbidades_por_cid (episodio_assistencial.condicoes): MIN(entrada_data) com CID ∈ regex ^(A520|I0[5-9]|I34|I3[5-9]|Q23[0-3]|Z95[2-4]). Não vem da Ficha A.",
+                ref: { anchor: "ind-condicoes", label: "Ver tabela de condições associadas" }
             },
             {
                 field: "tem_alcool",
                 type: "BOOLEAN",
-                desc: "Registro de uso abusivo de álcool.",
-                detail: "Derivado de morbidades_por_cid: CID ∈ regex ^(F10|E52|G621|I426|K292|K70|T51|Z502|Z714|Z721). IS NOT NULL → TRUE."
+                desc: "Uso de álcool identificado por CID em episódio assistencial (NÃO extraído da Ficha A).",
+                detail: "Derivado de alcool IS NOT NULL em diabetes_final. Origem: CTE morbidades_por_cid (saude_historico_clinico.episodio_assistencial.condicoes), CID ∈ regex ^(F10|E52|G621|I426|K292|K70|T51|Z502|Z714|Z721). Por depender de codificação clínica de CID (e não de campo autodeclarado na Ficha A), tende a refletir casos clinicamente registrados.",
+                ref: { anchor: "ind-habitos-has", label: "Ver origem de Álcool, Tabagismo e HAS" }
             },
             {
                 field: "tem_tabagismo",
                 type: "BOOLEAN",
-                desc: "Registro ativo de tabagismo.",
-                detail: "Derivado de morbidades_por_cid: CID ∈ regex ^(F17|Z716). IS NOT NULL → TRUE."
+                desc: "Tabagismo identificado por CID em episódio assistencial (NÃO extraído da Ficha A).",
+                detail: "Derivado de tabaco IS NOT NULL em diabetes_final. Origem: CTE morbidades_por_cid (saude_historico_clinico.episodio_assistencial.condicoes), CID ∈ regex ^(F17|Z716) — transtornos por uso de fumo (F17) e aconselhamento para abuso de fumo (Z71.6). Não utiliza a resposta autodeclarada da Ficha A.",
+                ref: { anchor: "ind-habitos-has", label: "Ver origem de Álcool, Tabagismo e HAS" }
             },
  
             { group: "Lacunas gerais" },
@@ -1347,50 +2854,57 @@ const dictionaryData = [
             {
                 field: "consultas_total_historico",
                 type: "INTEGER",
-                desc: "Número total histórico de atendimentos na APS.",
-                detail: "CTE contagem_consultas_detalhada: COUNT(*) de episodio_assistencial por paciente com profissional_saude_responsavel.especialidade IS NOT NULL."
+                desc: "Número total histórico de atendimentos na APS (médico, enfermagem e demais especialidades).",
+                detail: "CTE contagem_consultas_detalhada: COUNT(*) de episodio_assistencial por paciente com profissional_saude_responsavel.especialidade IS NOT NULL. Inclui consultas médicas, de enfermagem e de outros profissionais com especialidade preenchida.",
+                ref: { anchor: "ind-consultas", label: "Ver escopo do indicador de consultas" }
             },
             {
                 field: "consultas_medicas_historico",
                 type: "INTEGER",
-                desc: "Número histórico de atendimentos médicos.",
-                detail: "COUNTIF(especialidade LIKE '%Médico%')."
+                desc: "Número histórico exclusivamente de atendimentos médicos.",
+                detail: "COUNTIF(especialidade LIKE '%Médico%'). Recorte estritamente médico (não inclui enfermagem).",
+                ref: { anchor: "ind-consultas", label: "Ver escopo do indicador de consultas" }
             },
             {
                 field: "consultas_365d",
                 type: "INTEGER",
-                desc: "Atendimentos totais no último ano.",
-                detail: "COUNTIF(DATE_DIFF(CURRENT_DATE(), ea.entrada_data, DAY) <= 365)."
+                desc: "Atendimentos totais no último ano — base do indicador 'Com consulta' (médica, enfermagem e demais profissionais).",
+                detail: "COUNTIF(DATE_DIFF(CURRENT_DATE(), ea.entrada_data, DAY) <= 365) com especialidade IS NOT NULL. Engloba consulta médica, de enfermagem e demais atendimentos multiprofissionais com especialidade registrada.",
+                ref: { anchor: "ind-consultas", label: "Ver o que significa 'Com consulta'" }
             },
             {
                 field: "consultas_medicas_365d",
                 type: "INTEGER",
-                desc: "Consultas médicas no último ano.",
-                detail: "COUNTIF(especialidade LIKE '%Médico%' AND entrada_data nos últimos 365 dias)."
+                desc: "Consultas exclusivamente médicas no último ano.",
+                detail: "COUNTIF(especialidade LIKE '%Médico%' AND entrada_data nos últimos 365 dias). Use este campo quando quiser isolar apenas consultas médicas.",
+                ref: { anchor: "ind-consultas", label: "Ver escopo do indicador de consultas" }
             },
             {
                 field: "data_primeira_consulta",
                 type: "DATE",
-                desc: "Data do primeiro registro na ESF.",
-                detail: "CTE contagem_consultas_detalhada: MIN(ea.entrada_data)."
+                desc: "Data do primeiro registro de atendimento na APS.",
+                detail: "CTE contagem_consultas_detalhada: MIN(ea.entrada_data) considerando qualquer atendimento com especialidade IS NOT NULL."
             },
             {
                 field: "data_ultima_consulta",
                 type: "DATE",
-                desc: "Data do contato mais recente.",
-                detail: "CTE contagem_consultas_detalhada: MAX(ea.entrada_data)."
+                desc: "Data do atendimento mais recente (médica, enfermagem ou outra especialidade registrada).",
+                detail: "CTE contagem_consultas_detalhada: MAX(ea.entrada_data) com especialidade IS NOT NULL. Base para dias_desde_ultima_consulta e para as flags de acompanhamento de 90d/180d.",
+                ref: { anchor: "ind-consultas", label: "Ver o que significa 'Com consulta'" }
             },
             {
                 field: "dias_desde_ultima_consulta",
                 type: "INTEGER",
-                desc: "Dias desde o último atendimento.",
-                detail: "DATE_DIFF(CURRENT_DATE(), data_ultima_consulta, DAY)."
+                desc: "Dias desde o último atendimento (médica, enfermagem ou outra especialidade).",
+                detail: "DATE_DIFF(CURRENT_DATE(), data_ultima_consulta, DAY). Utilizado diretamente nas regras de com_acompanhamento_dm (≤90d ou ≤180d), sem_acompanhamento_pre_dm (>180d) e flags flag_dm_consulta_90d_ok / 180d_ok.",
+                ref: { anchor: "ind-consultas", label: "Ver o que significa 'Com consulta'" }
             },
             {
                 field: "perfil_cuidado_365d",
                 type: "STRING",
-                desc: "Classificação baseada no benchmark de consultas.",
-                detail: "Categorização com base no número e perfil de consultas nos últimos 365 dias vs. benchmark populacional."
+                desc: "Padrão de acompanhamento profissional nos últimos 365 dias (Compartilhado, Médico centrado, Enfermagem centrado, Sem consultas ou Indefinido).",
+                detail: "Herdado diretamente da tabela base projeto_cronicos_v2.\nO que significa 'Indefinido': indica que os atendimentos nos últimos 365 dias não se enquadraram em nenhuma das categorias principais, caindo na ramificação residual (ELSE).\nPor que um paciente com consulta médica/enfermagem pode aparecer como Indefinido: (1) consulta realizada há mais de 365 dias (fora da janela anual); (2) especialidade/CBO do profissional ausente ou fora do padrão de texto esperado para Médico/Enfermeiro; (3) atendimentos na janela apenas por outras categorias multiprofissionais; ou (4) regra de corte quantitativo/proporcional no CASE WHEN da tabela upstream projeto_cronicos_v2 (auditoria pendente no script raiz).",
+                ref: { anchor: "ind-perfil-cuidado", label: "Ver explicação completa de 'Indefinido'" }
             },
             {
                 field: "regularidade_acompanhamento",
@@ -1445,46 +2959,51 @@ const dictionaryData = [
             {
                 field: "com_lacuna_dm",
                 type: "STRING",
-                desc: "Lista/Resumo das lacunas ativas em DM.",
-                detail: "STRING_AGG das lacunas ativas relacionadas ao cuidado do DM."
+                desc: "Indica presença de lacuna clínica prioritária em DM ('Sim' ou 'Não').",
+                detail: "'Sim' quando pelo menos 1 das 7 condições é verdadeira: DM_sem_CID, lacuna_DM_descontrolado, lacuna_DM_sem_HbA1c_recente, lacuna_DM_nunca_teve_exame_pe, lacuna_DM_sem_exame_pe_365d, lacuna_IRC_sem_SGLT2 ou lacuna_IRC_sem_iECA_ou_BRA. Compõe a matriz de prioridade_dm e nivel_alerta_geral.",
+                ref: { anchor: "ind-alertas", label: "Ver matriz de níveis de alerta" }
             },
             {
                 field: "com_acompanhamento_dm",
                 type: "STRING",
-                desc: "Indica se o ciclo de cuidado em DM está em dia.",
-                detail: "Síntese booleana textual das flags de acompanhamento."
+                desc: "Indica se a periodicidade de consulta e HbA1c em DM está adequada ('Sim' ou 'Não').",
+                detail: "Regra em diabetes_final (DM IS NOT NULL): se DM_piorando ou lacuna_DM_descontrolado → dias_desde_ultima_consulta ≤ 90 E dias_desde_ultima_hba1c ≤ 90; caso estável/controlado → dias_desde_ultima_consulta ≤ 180 E dias_desde_ultima_hba1c ≤ 180. Considera qualquer consulta com especialidade registrada (médica, enfermagem ou outras).",
+                ref: { anchor: "ind-alertas", label: "Ver critérios de acompanhamento" }
             },
             {
                 field: "com_lacuna_pre_dm",
                 type: "STRING",
-                desc: "Lacunas específicas na jornada de Pré-Diabetes.",
-                detail: "STRING_AGG das lacunas ativas para pacientes pré-diabéticos."
+                desc: "Indica ausência de monitoramento glicêmico em Pré-DM ('Sim' ou 'Não').",
+                detail: "'Sim' quando pre_DM IS NOT NULL AND DM IS NULL AND dias_desde_ultima_hba1c > 180 AND dias_desde_ultima_glicemia > 180.",
+                ref: { anchor: "ind-alertas", label: "Ver critérios de Pré-DM" }
             },
             {
                 field: "sem_acompanhamento_pre_dm",
                 type: "STRING",
-                desc: "Falta de acompanhamento para Pré-DM.",
-                detail: "Derivado das flags de pré-DM: consulta, HbA1c e glicemia não realizadas no período esperado."
+                desc: "Indica fluxo/periodicidade inadequada em Pré-DM ('Sim' ou 'Não').",
+                detail: "'Sim' quando pre_DM IS NOT NULL AND DM IS NULL AND (dias_desde_ultima_consulta > 180 OR (dias_desde_ultima_hba1c > 180 AND dias_desde_ultima_glicemia > 180) OR baixa_longitudinalidade = TRUE).",
+                ref: { anchor: "ind-alertas", label: "Ver critérios de Pré-DM" }
             },
             {
                 field: "motivo_alerta_principal",
                 type: "STRING",
-                desc: "Principal motivo de risco/lacuna do paciente.",
-                detail: "String formatada com o alerta de maior prioridade, usado para exibição em interfaces frontend e dashboards."
+                desc: "Principal motivo de risco/lacuna do paciente em DM (ordem hierárquica).",
+                detail: "Ordem de prioridade em diabetes_final: 1) DM descontrolado → 2) Sem HbA1c recente → 3) Nunca teve exame de pe → 4) Sem exame de pe >365d → 5) IRC sem SGLT2 → 6) IRC sem IECA ou BRA → 7) DM sem CID."
             },
             {
                 field: "lacunas_resumo",
                 type: "STRING",
-                desc: "Resumo em texto de todas as lacunas.",
-                detail: "Concatenação estruturada de todos os alertas ativos do paciente."
+                desc: "Resumo em texto de todas as lacunas prioritárias ativas em DM.",
+                detail: "ARRAY_TO_STRING separado por '; ' das 7 lacunas prioritárias ativas do paciente (DM sem CID, DM descontrolado, Sem HbA1c recente, Nunca teve exame de pe, Sem exame de pe >365d, IRC sem SGLT2, IRC sem IECA ou BRA)."
             },
  
             { group: "Flags de a\u00e7\u00e3o r\u00e1pida" },
             {
                 field: "flag_dm_sem_cid",
                 type: "BOOLEAN",
-                desc: "Interface: Requer inserção de CID para confirmar diagnóstico.",
-                detail: "Equivalente a DM_sem_CID. Sinaliza necessidade de regularização do registro diagnóstico."
+                desc: "Auditoria: Caso provável de DM que requer avaliação e ativação de CID.",
+                detail: "DM IS NOT NULL AND IFNULL(DM_sem_CID, FALSE). Sinaliza pacientes identificados por exames, progressão de pré-DM ou antidiabético forte sem CID registrado.",
+                ref: { anchor: "ind-dm-provaveis", label: "Ver critérios de DM provável" }
             },
             {
                 field: "flag_dm_descontrolado",
@@ -1573,52 +3092,66 @@ const dictionaryData = [
             {
                 field: "flag_dm_consulta_90d_ok",
                 type: "BOOLEAN",
-                desc: "Interface: OK no protocolo de 90d.",
-                detail: "consultas_medicas_90d >= 1 para pacientes em protocolo de 90 dias."
+                desc: "Auditoria: Possui consulta nos últimos 90 dias (protocolo intensivo).",
+                detail: "DM IS NOT NULL AND IFNULL(dias_desde_ultima_consulta, 999999) <= 90. Considera consulta médica, de enfermagem ou outra especialidade registrada em episodio_assistencial.",
+                ref: { anchor: "ind-consultas", label: "Ver escopo de 'Com consulta'" }
             },
             {
                 field: "flag_dm_consulta_180d_ok",
                 type: "BOOLEAN",
-                desc: "Interface: OK no protocolo de 180d.",
-                detail: "consultas_medicas_180d >= 1 para pacientes em protocolo de 180 dias."
+                desc: "Auditoria: Possui consulta nos últimos 180 dias (protocolo padrão).",
+                detail: "DM IS NOT NULL AND IFNULL(dias_desde_ultima_consulta, 999999) <= 180. Considera consulta médica, de enfermagem ou outra especialidade registrada em episodio_assistencial.",
+                ref: { anchor: "ind-consultas", label: "Ver escopo de 'Com consulta'" }
             },
             {
                 field: "flag_dm_hba1c_90d_ok",
                 type: "BOOLEAN",
-                desc: "Interface: Lab OK para ciclo de 90d.",
-                detail: "dias_desde_ultima_hba1c <= 90."
+                desc: "Auditoria: HbA1c realizada nos últimos 90 dias.",
+                detail: "DM IS NOT NULL AND IFNULL(dias_desde_ultima_hba1c, 999999) <= 90."
             },
             {
                 field: "flag_dm_hba1c_180d_ok",
                 type: "BOOLEAN",
-                desc: "Interface: Lab OK para ciclo de 180d.",
-                detail: "dias_desde_ultima_hba1c <= 180."
+                desc: "Auditoria: HbA1c realizada nos últimos 180 dias.",
+                detail: "DM IS NOT NULL AND IFNULL(dias_desde_ultima_hba1c, 999999) <= 180."
             },
             {
                 field: "flag_dm_acompanhamento_ok_regra_90d",
                 type: "BOOLEAN",
-                desc: "Interface: Ciclo de cuidado completo (Alto Risco).",
-                detail: "flag_dm_consulta_90d_ok AND flag_dm_hba1c_90d_ok AND NOT flag_dm_nunca_exame_pe."
+                desc: "Auditoria: Acompanhamento adequado na regra de 90 dias (DM descontrolado/piorando).",
+                detail: "DM IS NOT NULL AND (DM_piorando OR lacuna_DM_descontrolado) AND dias_desde_ultima_consulta <= 90 AND dias_desde_ultima_hba1c <= 90."
             },
             {
                 field: "flag_dm_acompanhamento_ok_regra_180d",
                 type: "BOOLEAN",
-                desc: "Interface: Ciclo de cuidado completo (Baixo Risco).",
-                detail: "flag_dm_consulta_180d_ok AND flag_dm_hba1c_180d_ok."
+                desc: "Auditoria: Acompanhamento adequado na regra de 180 dias (DM estável).",
+                detail: "DM IS NOT NULL AND NOT (DM_piorando OR lacuna_DM_descontrolado) AND dias_desde_ultima_consulta <= 180 AND dias_desde_ultima_hba1c <= 180."
             },
  
             { group: "Flags pr\u00e9-dm" },
             {
                 field: "flag_pre_dm_sem_monitoramento_glicemico_180d",
                 type: "BOOLEAN",
-                desc: "Interface: Necessita reavaliação de glicose.",
-                detail: "pre_DM IS NOT NULL AND DM IS NULL AND dias_desde_ultima_glicemia > 180 AND dias_desde_ultima_hba1c > 180."
+                desc: "Auditoria: Pré-DM sem HbA1c e sem glicemia há mais de 180 dias.",
+                detail: "pre_DM IS NOT NULL AND DM IS NULL AND dias_desde_ultima_hba1c > 180 AND dias_desde_ultima_glicemia > 180."
             },
             {
                 field: "flag_pre_dm_sem_consulta_180d",
                 type: "BOOLEAN",
-                desc: "Interface: Agendar retorno de monitoramento.",
-                detail: "pre_DM IS NOT NULL AND DM IS NULL AND consultas_180d = 0."
+                desc: "Auditoria: Pré-DM sem consulta há mais de 180 dias.",
+                detail: "pre_DM IS NOT NULL AND DM IS NULL AND dias_desde_ultima_consulta > 180 (qualquer especialidade registrada)."
+            },
+            {
+                field: "sem_exame_ultimo_ano_pre_dm",
+                type: "BOOLEAN",
+                desc: "Auditoria: Pré-DM sem HbA1c e sem glicemia nos últimos 365 dias.",
+                detail: "pre_DM IS NOT NULL AND DM IS NULL AND (data_hba1c_atual IS NULL OR < hoje - 365d) AND (data_glicemia IS NULL OR < hoje - 365d)."
+            },
+            {
+                field: "sem_acompanhamento_pre_dm_flag",
+                type: "BOOLEAN",
+                desc: "Auditoria: Pré-DM com regularidade_acompanhamento = 'sem_acompanhamento'.",
+                detail: "pre_DM IS NOT NULL AND DM IS NULL AND regularidade_acompanhamento = 'sem_acompanhamento'."
             },
             {
                 field: "flag_pre_dm_obesidade_sem_monitoramento",
@@ -1691,25 +3224,58 @@ const dictionaryData = [
             {
                 field: "prioridade_dm",
                 type: "STRING",
-                desc: "Categorização de Risco/Prioridade para Busca Ativa.",
-                detail: "Valores: 'Alta', 'Média', 'Baixa'. Calculado com base no número e tipo de lacunas ativas, controle glicêmico e presença de complicações."
+                desc: "Nível de alerta/prioridade para pacientes com DM (Crítico, Alto, Moderado ou Baixo).",
+                detail: "Cruza com_lacuna_dm × com_acompanhamento_dm (DM IS NOT NULL):\n• Crítico: Com lacuna + Sem acompanhamento adequado (busca ativa imediata).\n• Alto: Com lacuna + Com acompanhamento adequado.\n• Moderado: Sem lacuna + Sem acompanhamento adequado (risco de perda de vínculo).\n• Baixo: Sem lacuna + Com acompanhamento adequado.",
+                ref: { anchor: "ind-alertas", label: "Ver tabela completa de níveis de alerta" }
             },
             {
                 field: "prioridade_pre_dm",
                 type: "STRING",
-                desc: "Priorização para agenda preventiva.",
-                detail: "Categorização de risco para pacientes pré-diabéticos (Alta/Média/Baixa) considerando comorbidades associadas."
+                desc: "Nível de alerta/prioridade para pacientes com Pré-DM (Crítico, Alto, Moderado ou Baixo).",
+                detail: "Cruza com_lacuna_pre_dm × sem_acompanhamento_pre_dm (pre_DM IS NOT NULL AND DM IS NULL):\n• Crítico: Sem monitoramento glicêmico >180d + Sem acompanhamento.\n• Alto: Sem monitoramento glicêmico >180d + Com acompanhamento.\n• Moderado: Monitoramento glicêmico OK + Sem acompanhamento (>180d sem consulta ou baixa longitudinalidade).\n• Baixo: Monitoramento glicêmico OK + Com acompanhamento.",
+                ref: { anchor: "ind-alertas", label: "Ver tabela completa de níveis de alerta" }
             },
             {
                 field: "nivel_alerta_geral",
                 type: "STRING",
-                desc: "Semaforização unificada baseada em Charlson, Multimorbidade e Lacunas.",
-                detail: "Score unificado considerando Índice de Charlson (da tabela base MM_2026), número de morbidades ativas e quantidade/criticidade das lacunas identificadas. Valores: Vermelho, Amarelo, Verde."
+                desc: "Classificação unificada exibida no gráfico 'Distribuição dos pacientes segundo nível de alerta' (Crítico, Alto, Moderado ou Baixo).",
+                detail: "Prioriza a regra de DM (prioridade_dm) quando DM IS NOT NULL; aplica prioridade_pre_dm quando pre_DM IS NOT NULL AND DM IS NULL.\n• Crítico = Com lacuna + Sem acompanhamento\n• Alto = Com lacuna + Com acompanhamento\n• Moderado = Sem lacuna + Sem acompanhamento\n• Baixo = Sem lacuna + Com acompanhamento",
+                ref: { anchor: "ind-alertas", label: "Ver critérios dos 4 níveis de alerta" }
+            },
+
+            { group: "Tabela auxiliar de agravos (diabetes_treemap_agravos_eq)" },
+            {
+                field: "categoria",
+                type: "STRING",
+                desc: "Grupo temático da condição associada no painel Visão Geral.",
+                detail: "Valores em diabetes_treemap_agravos_eq: 'Metabólico' (HAS, Obesidade, Dislipidemia), 'Renal' (IRC), 'Cardiovascular' (CI, ICC, AVC, DVP, Arritmia, Valvar), 'Complicações' (Acometimento visual) e 'Hábitos de vida' (Tabagismo, Uso de álcool).",
+                ref: { anchor: "ind-condicoes", label: "Ver todas as 13 condições associadas" }
+            },
+            {
+                field: "agravo",
+                type: "STRING",
+                desc: "Nome da condição associada ou hábito de vida exibido na listagem/treemap.",
+                detail: "Contempla 13 itens: HAS, Obesidade, Dislipidemia, IRC, Cardiopatia isquêmica, Insuficiência cardíaca, AVC, Doença vascular periférica, Arritmia, Doença valvar, Acometimento visual, Tabagismo e Uso de álcool. Cada item possui regra específica (composta ou somente CID).",
+                ref: { anchor: "ind-condicoes", label: "Ver definição de cada condição" }
+            },
+            {
+                field: "n_pessoas",
+                type: "INTEGER",
+                desc: "Numerador do indicador de condições associadas: pessoas com DM que atendem ao critério do agravo.",
+                detail: "Contagem sobre diabetes_final (WHERE DM IS NOT NULL), agrupada por AP, Unidade (CNES) e Equipe (INE). Nulos de vínculo são preservados como 'SEM AP' / 'SEM CLINICA' / 'SEM EQUIPE'.",
+                ref: { anchor: "ind-condicoes", label: "Ver origem dos números e percentuais" }
+            },
+            {
+                field: "total_pessoas_dm",
+                type: "INTEGER",
+                desc: "Denominador do indicador de condições associadas: total de pessoas com DM no recorte territorial/equipe.",
+                detail: "COUNT(*) de diabetes_final WHERE DM IS NOT NULL por AP, CNES e INE. O percentual exibido no dashboard corresponde a (n_pessoas / total_pessoas_dm) × 100.",
+                ref: { anchor: "ind-condicoes", label: "Ver origem dos números e percentuais" }
             }
         ];
 
 const TYPES = ['STRING','INTEGER','FLOAT','BOOLEAN','DATE'];
-const TITLES = { 'visao-geral':'Visão Geral da Documentação', 'consulta-sql':'Pipeline de Dados', 'dicionario':'Dicionário de Dados' };
+const TITLES = { 'visao-geral':'Visão Geral da Documentação', 'indicadores':'Indicadores do Painel', 'consulta-sql':'Pipeline de Dados', 'dicionario':'Dicionário de Dados' };
 const fields = dictionaryData.filter(d => d.field);
 let activeType = null;
 
@@ -1726,10 +3292,11 @@ function renderTable() {
     if (q && ![item.field, item.type, item.desc, item.detail].some(v => v.toLowerCase().includes(q))) continue;
     if (pendingGroup && pendingGroup !== group) { html += `<tr class="mm-table-group"><td colspan="4">${esc(pendingGroup)}</td></tr>`; group = pendingGroup; }
     shown++;
+    const refHtml = item.ref ? `<div><button class="dict-ref" data-goto="indicadores" data-anchor="${esc(item.ref.anchor)}">${esc(item.ref.label)} →</button></div>` : '';
     html += `<tr>
       <td class="mm-field"><button class="mm-field-btn" data-copy="${esc(item.field)}" title="Copiar nome do campo">${hl(item.field, q)}</button></td>
       <td><span class="mm-badge mm-badge--${esc(item.type)}">${esc(item.type)}</span></td>
-      <td class="mm-desc">${hl(item.desc, q)}</td>
+      <td class="mm-desc">${hl(item.desc, q)}${refHtml}</td>
       <td class="mm-detail">${hl(item.detail, q)}</td></tr>`;
   }
   tbody.innerHTML = shown ? html : '<tr><td colspan="4" class="mm-empty">Nenhum campo encontrado para sua busca.</td></tr>';
@@ -1743,11 +3310,32 @@ function renderFilters() {
     TYPES.map(t => `<button class="chip" data-type="${t}" aria-pressed="${activeType===t}">${t} · ${counts[t]}</button>`).join('');
 }
 
-function showSection(id) {
+function showSection(id, anchor) {
+  if (!TITLES[id]) return;
   document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === id));
   document.querySelectorAll('.mm-nav-item').forEach(b => b.dataset.section === id ? b.setAttribute('aria-current','page') : b.removeAttribute('aria-current'));
   document.getElementById('page-title').textContent = TITLES[id];
-  try { history.replaceState(null, '', '#' + id); } catch (e) {}
+  const hashVal = anchor ? '#' + anchor : '#' + id;
+  try { history.replaceState(null, '', hashVal); } catch (e) {}
+  if (anchor) {
+    requestAnimationFrame(() => {
+      const el = document.getElementById(anchor);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  } else {
+    const sc = document.querySelector('.mm-content');
+    if (sc) sc.scrollTop = 0;
+  }
+}
+
+function jumpToField(fieldName) {
+  activeType = null;
+  renderFilters();
+  const input = document.getElementById('search-input');
+  input.value = fieldName;
+  renderTable();
+  showSection('dicionario');
+  try { history.replaceState(null, '', '#dicionario?q=' + encodeURIComponent(fieldName)); } catch (e) {}
 }
 
 let toastTimer;
@@ -1758,10 +3346,10 @@ function toast(msg) {
 }
 function copy(text, msg) { navigator.clipboard.writeText(text).then(() => toast(msg), () => toast('Não foi possível copiar')); }
 
-function highlightSql() {
-  const pre = document.getElementById('sql-code');
+function highlightSqlEl(pre) {
+  if (!pre) return;
   const src = pre.textContent;
-  const KW = /\b(CREATE|OR|REPLACE|TABLE|AS|WITH|SELECT|FROM|WHERE|AND|NOT|NULL|IS|IN|JOIN|LEFT|INNER|CROSS|UNNEST|USING|ON|GROUP|BY|ORDER|DESC|ASC|QUALIFY|OVER|PARTITION|CASE|WHEN|THEN|ELSE|END|BETWEEN|UNION|ALL|TRUE|FALSE|MIN|MAX|COALESCE|CAST|SAFE_CAST|ROW_NUMBER|DATE_DIFF|REGEXP_REPLACE|REGEXP_CONTAINS|NULLIF|TRIM|LENGTH|EXTRACT|YEAR|DAY|DATE|STRING|INT64|FLOAT64|CURRENT_DATE|ARRAY_LENGTH|PARSE_DATETIME|SAFE_OFFSET|UPPER)\b/g;
+  const KW = /\b(CREATE|OR|REPLACE|TABLE|AS|WITH|SELECT|FROM|WHERE|AND|NOT|NULL|IS|IN|JOIN|LEFT|INNER|CROSS|UNNEST|USING|ON|GROUP|BY|ORDER|DESC|ASC|QUALIFY|OVER|PARTITION|CASE|WHEN|THEN|ELSE|END|BETWEEN|UNION|ALL|TRUE|FALSE|MIN|MAX|COUNT|IF|IFNULL|COALESCE|CAST|SAFE_CAST|ROW_NUMBER|DATE_DIFF|DATE_SUB|INTERVAL|REGEXP_REPLACE|REGEXP_CONTAINS|NULLIF|TRIM|LENGTH|EXTRACT|YEAR|DAY|DATE|STRING|INT64|FLOAT64|CURRENT_DATE|ARRAY_LENGTH|ARRAY_TO_STRING|ARRAY|ANY_VALUE|TO_HEX|SHA256|PARSE_DATETIME|SAFE_OFFSET|UPPER)\b/g;
   const re = /(--[^\n]*)|(r?'(?:[^'\\]|\\.)*')|(`[^`]*`)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][A-Za-z0-9_]*)|([\s\S])/g;
   let out = '', m;
   while ((m = re.exec(src))) {
@@ -1774,19 +3362,60 @@ function highlightSql() {
   pre.innerHTML = out;
 }
 
+function handleHash() {
+  const raw = location.hash.slice(1);
+  if (!raw) return;
+  if (raw.startsWith('dicionario?q=')) {
+    jumpToField(decodeURIComponent(raw.slice('dicionario?q='.length)));
+    return;
+  }
+  if (TITLES[raw]) { showSection(raw); return; }
+  const anchorEl = document.getElementById(raw);
+  if (anchorEl) {
+    const sec = anchorEl.closest('.section');
+    if (sec && TITLES[sec.id]) showSection(sec.id, raw);
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('current-date').textContent = new Date().toLocaleDateString('pt-BR');
   document.querySelectorAll('.mm-nav-item').forEach(b => b.addEventListener('click', () => showSection(b.dataset.section)));
   document.getElementById('search-input').addEventListener('input', renderTable);
   document.getElementById('filters').addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; activeType = c.dataset.type || null; renderFilters(); renderTable(); });
-  document.getElementById('dictionary-body').addEventListener('click', e => { const b = e.target.closest('[data-copy]'); if (b) copy(b.dataset.copy, `Campo "${b.dataset.copy}" copiado`); });
-  document.getElementById('copy-sql').addEventListener('click', () => copy(document.getElementById('sql-code').textContent, 'Código copiado para a área de transferência'));
+  document.body.addEventListener('click', e => {
+    const copyBtn = e.target.closest('[data-copy]');
+    if (copyBtn) { copy(copyBtn.dataset.copy, `Campo "${copyBtn.dataset.copy}" copiado`); return; }
+    const copySqlBtn = e.target.closest('[data-copy-sql]');
+    if (copySqlBtn) {
+      const pre = document.getElementById(copySqlBtn.dataset.copySql);
+      if (pre) copy(pre.textContent, 'Código SQL copiado para a área de transferência');
+      return;
+    }
+    const sqlTab = e.target.closest('[data-sql-tab]');
+    if (sqlTab) {
+      const target = sqlTab.dataset.sqlTab;
+      document.querySelectorAll('[data-sql-tab]').forEach(t => t.setAttribute('aria-pressed', String(t.dataset.sqlTab === target)));
+      document.querySelectorAll('.sql-pane').forEach(p => p.classList.toggle('active', p.id === 'sql-pane-' + target));
+      return;
+    }
+    const dictBtn = e.target.closest('[data-dict]');
+    if (dictBtn) { jumpToField(dictBtn.dataset.dict); return; }
+    const gotoBtn = e.target.closest('[data-goto],[data-anchor]');
+    if (gotoBtn) {
+      const sec = gotoBtn.dataset.goto || 'indicadores';
+      const anc = gotoBtn.dataset.anchor || null;
+      showSection(sec, anc);
+    }
+  });
   document.getElementById('theme-btn').addEventListener('click', () => {
     const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
     r.dataset.theme = dark ? 'light' : 'dark';
   });
-  highlightSql(); renderFilters(); renderTable();
-  const h = location.hash.slice(1); if (TITLES[h]) showSection(h);
+  highlightSqlEl(document.getElementById('sql-code-dashboard'));
+  highlightSqlEl(document.getElementById('sql-code-base'));
+  renderFilters(); renderTable();
+  handleHash();
+  window.addEventListener('hashchange', handleHash);
 });
 </script>
 </body>
